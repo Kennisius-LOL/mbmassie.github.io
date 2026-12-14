@@ -764,3 +764,23 @@
     max-width: 100%;
     white-space: pre;
 }
+
+@media (max-width: 600px) {
+    .sandbox-header,
+    .sandbox-bar {
+        padding: var(--s3) var(--s4);
+    }
+    .sandbox-tabs {
+        width: 100%;
+    }
+    .sandbox-tab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.45rem 0.65rem;
+        font-size: 0.625rem;
+    }
+    .sandbox-pre {
+        padding: var(--s4);
+        font-size: 0.6875rem;
+    }
+}

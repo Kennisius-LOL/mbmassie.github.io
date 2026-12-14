@@ -348,28 +348,149 @@
                 <h2 class="section-h reveal">Selected <em>builds</em>.</h2>
 
                 <div class="projects-grid">
+                    <!-- Project 01: EXT -->
                     <div class="card project blueprint-card reveal">
                         <div class="project-meta-bar">
-                            <span class="project-num">MOD.01 // CLI-ENGINE</span>
+                            <span class="project-num">MOD.01 // LOCAL-FIRST TREASURY</span>
                             <span class="project-status-tag">STABLE · PROD</span>
                         </div>
-                        <h3 class="project-name">Automated JS CLI</h3>
+                        <h3 class="project-name">EXT (Expense Tracker)</h3>
                         <p class="project-desc">
-                            A command-line orchestration utility designed to automate developer tasks, manage asynchronous I/O pipelines, and provide responsive terminal UX without external runtime bloat.
+                            Local-first 4-view personal treasury, cashflow ledger, and runway console (Ledger &amp; Ops, Budget &amp; Burn, Treasury &amp; FIRE, Forecast Lab) with zero runtime dependencies and native Android 7.0+ WebView APK shell.
                         </p>
-                        
+
                         <div class="mod-specs">
                             <div class="mod-spec-row">
                                 <span class="mod-spec-k">INPUT</span>
-                                <span class="mod-spec-v">Developer terminal flags, raw directory manifests &amp; pipeline scripts</span>
+                                <span class="mod-spec-v">Ledger entries, bank CSV imports, compressed receipts &amp; Ctrl+K CLI commands</span>
                             </div>
                             <div class="mod-spec-row">
                                 <span class="mod-spec-k">ENGINE</span>
-                                <span class="mod-spec-v">Node.js · Commander.js engine · Custom async stream transforms</span>
+                                <span class="mod-spec-v">Vanilla ES6+ · Hi-DPI Canvas charts · Liquid Glass UI · Android WebView (API 24+)</span>
                             </div>
                             <div class="mod-spec-row">
                                 <span class="mod-spec-k">OUTPUT</span>
-                                <span class="mod-spec-v">Deterministic stdout reports, structured file trees, build outputs</span>
+                                <span class="mod-spec-v">Tabular running balance, FIRE/tax ratios, 1Y–10Y compounding trajectories</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">STRENGTH</span>
+                                <span class="mod-spec-v">0 runtime deps · 100% localStorage privacy · 5 palettes &amp; 7 locales</span>
+                            </div>
+                        </div>
+
+                        <div class="project-tags">
+                            <span class="project-tag">VANILLA ES6+</span>
+                            <span class="project-tag">LOCAL-FIRST</span>
+                            <span class="project-tag">ANDROID APK</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/mackenziebirlymassie-lang/EXT" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 02: Cadence -->
+                    <div class="card project blueprint-card reveal">
+                        <div class="project-meta-bar">
+                            <span class="project-num">MOD.02 // RECURRENCE RADAR</span>
+                            <span class="project-status-tag">STABLE · PWA</span>
+                        </div>
+                        <h3 class="project-name">Cadence</h3>
+                        <p class="project-desc">
+                            Local-first mobile radar PWA for tracking recurring subscriptions, bills, licenses, maintenance cycles, and free-trial cutoffs with an anchor-day recurrence engine and Danger Zone alerts.
+                        </p>
+
+                        <div class="mod-specs">
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">INPUT</span>
+                                <span class="mod-spec-v">Recurring cycles, lead-time windows, payment methods &amp; multi-currency FX rates</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">ENGINE</span>
+                                <span class="mod-spec-v">Anchor-day recurrence (1–31/last) · Integer minor-unit FX · Scoped undo</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">OUTPUT</span>
+                                <span class="mod-spec-v">Morning Radar burn telemetry, 12-month cashflow &amp; .ICS (VALARM) / .CSV / .JSON exports</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">STRENGTH</span>
+                                <span class="mod-spec-v">Zero-drift month-end math · Offline Service Worker PWA · Zero runtime deps</span>
+                            </div>
+                        </div>
+
+                        <div class="project-tags">
+                            <span class="project-tag">PWA · OFFLINE</span>
+                            <span class="project-tag">RECURRENCE ENGINE</span>
+                            <span class="project-tag">ZERO DEPS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Kennisius-LOL/cadence" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 03: Bill-Grid -->
+                    <div class="card project blueprint-card reveal">
+                        <div class="project-meta-bar">
+                            <span class="project-num">MOD.03 // BILLING &amp; TAX PWA</span>
+                            <span class="project-status-tag">STABLE · PWA</span>
+                        </div>
+                        <h3 class="project-name">Bill-Grid</h3>
+                        <p class="project-desc">
+                            Offline-first, zero-backend billing and tax documentation PWA for freelancers and solo engineers managing quotations, invoices, credit notes, and tax receipts with A4 print-ready output.
+                        </p>
+
+                        <div class="mod-specs">
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">INPUT</span>
+                                <span class="mod-spec-v">Line items, dual-layer VAT/PPN &amp; WHT/PPh rules, FX snapshots &amp; QRIS/signatures</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">ENGINE</span>
+                                <span class="mod-spec-v">Document state machine · Integer minor-unit math · PBKDF2 + AES-256-GCM vault</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">OUTPUT</span>
+                                <span class="mod-spec-v">Quotations → Invoices → Tax Receipts, Credit Notes &amp; @media print A4 PDFs</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">STRENGTH</span>
+                                <span class="mod-spec-v">Zero float drift · Bundled local fonts (0 CDN) · Encrypted .json backups</span>
+                            </div>
+                        </div>
+
+                        <div class="project-tags">
+                            <span class="project-tag">STATE MACHINE</span>
+                            <span class="project-tag">AES-256-GCM</span>
+                            <span class="project-tag">A4 PRINT PWA</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/mackenziebirlymassie-lang/bill-grid" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 04: SteamForge CLI -->
+                    <div class="card project blueprint-card reveal">
+                        <div class="project-meta-bar">
+                            <span class="project-num">MOD.04 // CLI-ENGINE</span>
+                            <span class="project-status-tag">ACTIVE · CLI</span>
+                        </div>
+                        <h3 class="project-name">Automated JS CLI (SteamForge)</h3>
+                        <p class="project-desc">
+                            Command-line orchestration utility automating developer tasks, async I/O stream transforms, and deterministic stdout reports without external runtime bloat.
+                        </p>
+
+                        <div class="mod-specs">
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">INPUT</span>
+                                <span class="mod-spec-v">Terminal flags, directory manifests &amp; pipeline scripts</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">ENGINE</span>
+                                <span class="mod-spec-v">Node.js · Async stream transforms · Native ESM</span>
+                            </div>
+                            <div class="mod-spec-row">
+                                <span class="mod-spec-k">OUTPUT</span>
+                                <span class="mod-spec-v">Deterministic stdout reports, structured file trees</span>
                             </div>
                             <div class="mod-spec-row">
                                 <span class="mod-spec-k">STRENGTH</span>
@@ -386,89 +507,65 @@
                             <a href="https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository ↗</a>
                         </div>
                     </div>
-
-                    <div class="card project blueprint-card reveal">
-                        <div class="project-meta-bar">
-                            <span class="project-num">MOD.02 // VIRTUAL-ENV</span>
-                            <span class="project-status-tag">ACTIVE · BUILD</span>
-                        </div>
-                        <h3 class="project-name">Virtual OS Environment</h3>
-                        <p class="project-desc">
-                            A browser-based operating system simulation executing a custom window manager, virtual file system, and isolated process scheduling built purely with vanilla JavaScript and HTML5.
-                        </p>
-                        
-                        <div class="mod-specs">
-                            <div class="mod-spec-row">
-                                <span class="mod-spec-k">INPUT</span>
-                                <span class="mod-spec-v">User pointer events, virtual shell keyboard IO &amp; window coordinates</span>
-                            </div>
-                            <div class="mod-spec-row">
-                                <span class="mod-spec-k">ENGINE</span>
-                                <span class="mod-spec-v">Vanilla ES6+ · HTML5 DOM Bus · Microtask event loop scheduler</span>
-                            </div>
-                            <div class="mod-spec-row">
-                                <span class="mod-spec-k">OUTPUT</span>
-                                <span class="mod-spec-v">Multi-window canvas desktop, simulated process tree &amp; memory registry</span>
-                            </div>
-                            <div class="mod-spec-row">
-                                <span class="mod-spec-k">STRENGTH</span>
-                                <span class="mod-spec-v">Zero runtime frameworks · Sub-16ms smooth frame render loop</span>
-                            </div>
-                        </div>
-
-                        <div class="project-tags">
-                            <span class="project-tag">VANILLA JAVASCRIPT</span>
-                            <span class="project-tag">STATE ARCHITECTURE</span>
-                            <span class="project-tag">VIRTUAL FS</span>
-                        </div>
-                        <div class="project-links">
-
-                            <a href="https://github.com/mackenziebirlymassie-lang/chrono-os-WIP-" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository ↗</a>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Interactive Build Proof Sandbox -->
                 <div class="sandbox-shell blueprint-card reveal" id="build-sandbox">
                     <div class="sandbox-header">
                         <div class="sandbox-tabs" role="tablist" aria-label="Interactive Build Proof Sandboxes">
-                            <button type="button" role="tab" id="sandbox-tab-cli" class="sandbox-tab" aria-selected="true" aria-controls="sandbox-panel-cli" tabindex="0">MOD.01 // STEAMFORGE CLI</button>
-                            <button type="button" role="tab" id="sandbox-tab-vos" class="sandbox-tab" aria-selected="false" aria-controls="sandbox-panel-vos" tabindex="-1">MOD.02 // CHRONOS VIRTUAL OS</button>
+                            <button type="button" role="tab" id="sandbox-tab-ext" class="sandbox-tab" aria-selected="true" aria-controls="sandbox-panel-ext" tabindex="0">MOD.01 // EXT TREASURY</button>
+                            <button type="button" role="tab" id="sandbox-tab-cadence" class="sandbox-tab" aria-selected="false" aria-controls="sandbox-panel-cadence" tabindex="-1">MOD.02 // CADENCE RADAR</button>
+                            <button type="button" role="tab" id="sandbox-tab-billgrid" class="sandbox-tab" aria-selected="false" aria-controls="sandbox-panel-billgrid" tabindex="-1">MOD.03 // BILL-GRID PWA</button>
                         </div>
                         <span class="sandbox-meta">INTERACTIVE SANDBOX // ZERO EXTERNAL RUNTIME</span>
                     </div>
 
-                    <div role="tabpanel" id="sandbox-panel-cli" class="sandbox-panel" aria-labelledby="sandbox-tab-cli" tabindex="0">
+                    <div role="tabpanel" id="sandbox-panel-ext" class="sandbox-panel" aria-labelledby="sandbox-tab-ext" tabindex="0">
                         <div class="sandbox-bar">
-                            <span class="sandbox-title">steamforge-cli // deterministic stdout preview</span>
-                            <div class="sandbox-cmds" role="group" aria-label="SteamForge CLI commands">
-                                <button type="button" class="sandbox-cmd-btn" data-cli-cmd="help" aria-pressed="false">--help</button>
-                                <button type="button" class="sandbox-cmd-btn" data-cli-cmd="inspect" aria-pressed="true">inspect</button>
-                                <button type="button" class="sandbox-cmd-btn" data-cli-cmd="bench" aria-pressed="false">bench</button>
+                            <span class="sandbox-title">ext-console // 4-view local-first treasury</span>
+                            <div class="sandbox-cmds" role="group" aria-label="EXT Treasury commands">
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="ext" data-sandbox-cmd="ledger" aria-pressed="true">01 ledger</button>
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="ext" data-sandbox-cmd="ratios" aria-pressed="false">02 ratios</button>
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="ext" data-sandbox-cmd="forecast" aria-pressed="false">04 forecast</button>
                             </div>
                         </div>
-                        <pre class="sandbox-pre" id="sandbox-cli-out" aria-live="polite">$ steamforge inspect --tree --deterministic
-[ok] manifest resolved in 14.2ms (0 external telemetry)
-├── core/stream-bus.mjs      (1.8 KB · 100% cov)
-├── core/pipeline-runner.mjs (2.4 KB · 100% cov)
-└── bin/steamforge.mjs       (0.9 KB · ESM)
-[status] deterministic stdout verified · exit 0</pre>
+                        <pre class="sandbox-pre" id="sandbox-ext-out" aria-live="polite">$ ext workbench --view=ledger --privacy=localStorage
+[vault] 0 external requests · Android API 24+ ES6 strict mode
+DATE         CATEGORY      FLOW            RUNNING BAL
+2026-12-14   Contract      +18,500,000     54,200,000 IDR
+2026-12-12   Infra/VPS       -420,000      35,700,000 IDR
+2026-12-10   Tax Reserve    -2,775,000     36,120,000 IDR</pre>
                     </div>
 
-                    <div role="tabpanel" id="sandbox-panel-vos" class="sandbox-panel" aria-labelledby="sandbox-tab-vos" tabindex="0" hidden>
+                    <div role="tabpanel" id="sandbox-panel-cadence" class="sandbox-panel" aria-labelledby="sandbox-tab-cadence" tabindex="0" hidden>
                         <div class="sandbox-bar">
-                            <span class="sandbox-title">chronos-os // vanilla es6+ kernel bus</span>
-                            <div class="sandbox-cmds" role="group" aria-label="Chronos OS commands">
-                                <button type="button" class="sandbox-cmd-btn" data-vos-cmd="proc" aria-pressed="true">proc-tree</button>
-                                <button type="button" class="sandbox-cmd-btn" data-vos-cmd="vfs" aria-pressed="false">vfs-mount</button>
-                                <button type="button" class="sandbox-cmd-btn" data-vos-cmd="frame" aria-pressed="false">frame-budget</button>
+                            <span class="sandbox-title">cadence-radar // anchor-day recurrence engine</span>
+                            <div class="sandbox-cmds" role="group" aria-label="Cadence Radar commands">
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="cadence" data-sandbox-cmd="radar" aria-pressed="true">radar</button>
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="cadence" data-sandbox-cmd="anchor" aria-pressed="false">anchor-snap</button>
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="cadence" data-sandbox-cmd="export" aria-pressed="false">export-ics</button>
                             </div>
                         </div>
-                        <pre class="sandbox-pre" id="sandbox-vos-out" aria-live="polite">PID   STATE     FRAME    MODULE
-001   RUNNING   11.4ms   wm-compositor.js
-002   RUNNING   02.1ms   vfs-memory-bus.js
-003   IDLE      00.4ms   microtask-scheduler.js
-[telemetry] 60fps locked · 0 framework dependencies</pre>
+                        <pre class="sandbox-pre" id="sandbox-cadence-out" aria-live="polite">CADENCE // MORNING RADAR &amp; DANGER ZONE QUEUE
+MONTHLY BURN: $184.50/mo   ANNUAL RUN RATE: $2,214.00/yr
+[TRIAL]  Cloudflare Workers Paid  · cutoff in 2d  (lead: 3d)
+[DUE]    Domain Renewal (.io)     · due in 4d     (anchor: 18)
+[OK]     Scoped undo token armed  · Service Worker offline ready</pre>
+                    </div>
+
+                    <div role="tabpanel" id="sandbox-panel-billgrid" class="sandbox-panel" aria-labelledby="sandbox-tab-billgrid" tabindex="0" hidden>
+                        <div class="sandbox-bar">
+                            <span class="sandbox-title">bill-grid // integer minor-unit billing &amp; tax</span>
+                            <div class="sandbox-cmds" role="group" aria-label="Bill-Grid commands">
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="billgrid" data-sandbox-cmd="lifecycle" aria-pressed="true">lifecycle</button>
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="billgrid" data-sandbox-cmd="tax" aria-pressed="false">tax-math</button>
+                                <button type="button" class="sandbox-cmd-btn" data-sandbox-group="billgrid" data-sandbox-cmd="vault" aria-pressed="false">aes-vault</button>
+                            </div>
+                        </div>
+                        <pre class="sandbox-pre" id="sandbox-billgrid-out" aria-live="polite">BILL-GRID // DOCUMENT STATE MACHINE
+[QTN-2026-014] Draft -&gt; Sent -&gt; Accepted (1-click convert)
+   └── [INV-2026-014] Issued -&gt; Paid -&gt; [RCP-2026-014] Auto-Generated
+[PRINT] @media print A4 layout locked · 0 CDN requests</pre>
                     </div>
                 </div>
             </div>

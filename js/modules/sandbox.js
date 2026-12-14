@@ -1,6 +1,6 @@
 /**
- * INTERACTIVE BUILD PROOF SANDBOX (DOSSIER PAGE)
- * Accessible ARIA tablist + deterministic terminal simulation outputs
+ * INTERACTIVE BUILD PROOF SANDBOX (INDEX & DOSSIER)
+ * Accessible ARIA tablist + deterministic simulation outputs for EXT, Cadence & Bill-Grid
  */
 export function initBuildSandbox() {
     const root = document.getElementById('build-sandbox');
@@ -40,37 +40,99 @@ export function initBuildSandbox() {
         });
     });
 
-    const cliOut = document.getElementById('sandbox-cli-out');
-    const cliResponses = {
-        help: '$ steamforge --help\nUsage: steamforge <command> [options]\n\nCommands:\n  inspect   Resolve dependency & module graph\n  bench     Run deterministic async I/O benchmark',
-        inspect: '$ steamforge inspect --tree --deterministic\n[ok] manifest resolved in 14.2ms (0 external telemetry)\n├── core/stream-bus.mjs      (1.8 KB · 100% cov)\n├── core/pipeline-runner.mjs (2.4 KB · 100% cov)\n└── bin/steamforge.mjs       (0.9 KB · ESM)\n[status] deterministic stdout verified · exit 0',
-        bench: '$ steamforge bench --async --iterations=1000\n[run] 1,000 async stream transforms...\n[p50] 11.2ms | [p95] 18.7ms | [p99] 24.1ms\n[mem] 14.8 MB RSS · zero external runtime bloat'
+    const outputs = {
+        ext: {
+            el: document.getElementById('sandbox-ext-out'),
+            cmds: {
+                ledger: [
+                    '$ ext workbench --view=ledger --privacy=localStorage',
+                    '[vault] 0 external requests · Android API 24+ ES6 strict mode',
+                    'DATE         CATEGORY      FLOW            RUNNING BAL',
+                    '2026-12-14   Contract      +18,500,000     54,200,000 IDR',
+                    '2026-12-12   Infra/VPS       -420,000      35,700,000 IDR',
+                    '2026-12-10   Tax Reserve    -2,775,000     36,120,000 IDR'
+                ].join('\n'),
+                ratios: [
+                    '$ ext budget --operating-ratios --canvas=hidpi',
+                    '├── Savings Rate           62.4%   [TARGET >= 40%]',
+                    '├── Fixed Burn Ratio       21.8%   [LOW OVERHEAD]',
+                    '├── Tax Reserve Coverage   100.0%  [LOCKED]',
+                    '└── Survival Runway        14.6 mo [VERIFIED]'
+                ].join('\n'),
+                forecast: [
+                    '$ ext forecast --horizon=1Y,3Y,5Y,10Y --cagr=8%',
+                    'HORIZON   BASELINE       COMPOUNDED (8%)   DELTA',
+                    '1Y        276.0M IDR     298.1M IDR        +22.1M',
+                    '3Y        828.0M IDR     968.9M IDR        +140.9M',
+                    '5Y        1.38B IDR      1.78B IDR         +402.4M',
+                    '10Y       2.76B IDR      4.42B IDR         +1.66B'
+                ].join('\n')
+            }
+        },
+        cadence: {
+            el: document.getElementById('sandbox-cadence-out'),
+            cmds: {
+                radar: [
+                    'CADENCE // MORNING RADAR & DANGER ZONE QUEUE',
+                    'MONTHLY BURN: $184.50/mo   ANNUAL RUN RATE: $2,214.00/yr',
+                    '[TRIAL]  Cloudflare Workers Paid  · cutoff in 2d  (lead: 3d)',
+                    '[DUE]    Domain Renewal (.io)     · due in 4d     (anchor: 18)',
+                    '[OK]     Scoped undo token armed  · Service Worker offline ready'
+                ].join('\n'),
+                anchor: [
+                    '$ cadence recurrence --anchor=31 --interval=1M',
+                    '[cycle 01] 2026-01-31  (anchor: 31)',
+                    '[cycle 02] 2026-02-28  (snapped to month-end, drift=0)',
+                    '[cycle 03] 2026-03-31  (restored to anchor 31)',
+                    '[fx-math]  integer minor-units (IDR/JPY/KRW zero-decimal safe)'
+                ].join('\n'),
+                export: [
+                    '$ cadence export --format=ics,csv,json',
+                    '[ics]  cadence-alerts.ics  (12 VEVENT + VALARM -P3D triggers)',
+                    '[csv]  cadence-ledger.csv  (UTF-8 · formula-escaped)',
+                    '[json] cadence-vault.json  (schema v2 · validated restore ready)'
+                ].join('\n')
+            }
+        },
+        billgrid: {
+            el: document.getElementById('sandbox-billgrid-out'),
+            cmds: {
+                lifecycle: [
+                    'BILL-GRID // DOCUMENT STATE MACHINE',
+                    '[QTN-2026-014] Draft -> Sent -> Accepted (1-click convert)',
+                    '   └── [INV-2026-014] Issued -> Paid -> [RCP-2026-014] Auto-Generated',
+                    '[PRINT] @media print A4 layout locked · 0 CDN requests'
+                ].join('\n'),
+                tax: [
+                    '$ billgrid calc --currency=IDR --ppn=11% --pph23=2%',
+                    'Gross Subtotal       25,000,000 IDR  (minor units: 25000000)',
+                    '+ Output VAT (PPN)   +2,750,000 IDR',
+                    '- WHT (PPh 23)         -500,000 IDR  (cert tracked)',
+                    '= Net Receivable     27,250,000 IDR  [0 FLOAT DRIFT]'
+                ].join('\n'),
+                vault: [
+                    '$ billgrid vault --encrypt --pbkdf2 --aes-256-gcm',
+                    '[kdf]     PBKDF2-HMAC-SHA256 (310,000 iterations)',
+                    '[cipher]  AES-256-GCM authenticated payload',
+                    '[assets]  Signatures & QRIS PNGs compressed (< 50 KB)',
+                    '[output]  billgrid-backup-2026-12-14.enc.json [READY]'
+                ].join('\n')
+            }
+        }
     };
 
-    const cliButtons = Array.from(root.querySelectorAll('[data-cli-cmd]'));
-    cliButtons.forEach((btn) => {
+    const cmdButtons = Array.from(root.querySelectorAll('[data-sandbox-group][data-sandbox-cmd]'));
+    cmdButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const key = btn.getAttribute('data-cli-cmd');
-            if (!cliOut || !cliResponses[key]) return;
-            cliOut.textContent = cliResponses[key];
-            cliButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        });
-    });
+            const group = btn.getAttribute('data-sandbox-group');
+            const cmd = btn.getAttribute('data-sandbox-cmd');
+            const bucket = outputs[group];
+            if (!bucket || !bucket.el || !bucket.cmds[cmd]) return;
 
-    const vosOut = document.getElementById('sandbox-vos-out');
-    const vosResponses = {
-        proc: 'PID   STATE     FRAME    MODULE\n001   RUNNING   11.4ms   wm-compositor.js\n002   RUNNING   02.1ms   vfs-memory-bus.js\n003   IDLE      00.4ms   microtask-scheduler.js\n[telemetry] 60fps locked · 0 framework dependencies',
-        vfs: 'MOUNT       PERMS   SIZE     NODES\n/sys/bin    r-x     42 KB    12\n/usr/home   rwx     128 KB   34\n/dev/dom    rw-     8 KB     4\n[vfs] virtual file system registry mounted cleanly',
-        frame: 'FRAME BUDGET // TARGET 16.6ms (60FPS)\n├── pointer-bus      0.6ms\n├── microtask-sched  0.9ms\n├── dom-compositor   3.2ms\n└── headroom        11.9ms  [PASS]'
-    };
-
-    const vosButtons = Array.from(root.querySelectorAll('[data-vos-cmd]'));
-    vosButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const key = btn.getAttribute('data-vos-cmd');
-            if (!vosOut || !vosResponses[key]) return;
-            vosOut.textContent = vosResponses[key];
-            vosButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            bucket.el.textContent = bucket.cmds[cmd];
+            cmdButtons
+                .filter((b) => b.getAttribute('data-sandbox-group') === group)
+                .forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         });
     });
 }
