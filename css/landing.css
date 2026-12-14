@@ -318,6 +318,7 @@
 
 .faq-btn {
     width: 100%;
+    min-height: 52px;
     padding: var(--s4) var(--s5);
     background: transparent;
     border: none;
@@ -331,11 +332,14 @@
     align-items: center;
     cursor: pointer;
     gap: var(--s3);
-    transition: color var(--snap) var(--ease-quad);
+    touch-action: manipulation;
+    transition: color var(--snap) var(--ease-enter);
 }
 
-.faq-btn:hover {
-    color: var(--bone-hover);
+@media (hover: hover) and (pointer: fine) {
+    .faq-btn:hover {
+        color: var(--bone-hover);
+    }
 }
 
 .faq-btn:focus-visible {
@@ -347,7 +351,7 @@
     font-family: var(--f-mono);
     font-size: 1rem;
     color: var(--sun);
-    transition: transform var(--move) var(--ease-fluid);
+    transition: transform var(--move) var(--ease-enter);
     flex-shrink: 0;
 }
 
@@ -356,18 +360,30 @@
 }
 
 .faq-content {
-    display: none;
-    padding: 0 var(--s5) var(--s5);
-    font-family: var(--f-sans);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--ink-dim);
-    border-top: 1px solid var(--line-soft);
-    padding-top: var(--s4);
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 220ms var(--ease-move),
+        opacity 180ms var(--ease-enter);
 }
 
 .faq-item.is-open .faq-content {
-    display: block;
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.faq-content-inner {
+    overflow: hidden;
+    font-family: var(--f-sans);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--ink-dim);
+}
+
+.faq-item.is-open .faq-content-inner {
+    padding: var(--s4) var(--s5) var(--s5);
+    border-top: 1px solid var(--line-soft);
 }
 
 /* ==========================================================================
@@ -457,4 +473,294 @@
     font-family: var(--f-sans);
     font-size: 0.8125rem;
     color: var(--ink-dim);
+}
+
+/* ==========================================================================
+   7. Interactive Scope Estimator (Wired to Real Contact Dispatch)
+   ========================================================================== */
+.scope-estimator {
+    margin-bottom: var(--s4);
+    padding: var(--s4);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+}
+
+.estimator-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.estimator-k {
+    font-family: var(--f-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+}
+
+.estimator-tier {
+    font-family: var(--f-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sun);
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--sun-line);
+    border-radius: var(--radius);
+    background: var(--sun-soft);
+}
+
+.estimator-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s2);
+}
+
+@media (max-width: 480px) {
+    .estimator-pills {
+        grid-template-columns: 1fr;
+    }
+}
+
+.estimator-pill {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-dim);
+    font-family: var(--f-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        border-color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter),
+        color var(--snap) var(--ease-enter),
+        transform var(--snap) var(--ease-enter);
+}
+
+.estimator-pill:active {
+    transform: scale(0.985);
+    transition-duration: 0ms;
+}
+
+.estimator-pill:focus-visible {
+    outline: 2px solid var(--bone);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .estimator-pill:hover {
+        border-color: var(--line-strong);
+        color: var(--ink);
+    }
+}
+
+.estimator-pill[aria-pressed="true"] {
+    border-color: var(--sun);
+    background: var(--sun-soft);
+    color: var(--ink);
+}
+
+.estimator-pill-delta {
+    color: var(--ink-faint);
+    font-size: 0.625rem;
+    flex-shrink: 0;
+}
+
+.estimator-pill[aria-pressed="true"] .estimator-pill-delta {
+    color: var(--sun);
+}
+
+.estimator-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--f-mono);
+    font-size: 0.6875rem;
+}
+
+.estimator-label {
+    color: var(--ink-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.estimator-val {
+    color: var(--bone);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   8. Interactive Build Proof Sandbox (Dossier Page)
+   ========================================================================== */
+.sandbox-shell {
+    margin-top: var(--s6);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.sandbox-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s3) var(--s5);
+    background: var(--paper-card);
+    border-bottom: 1px solid var(--line);
+}
+
+.sandbox-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+}
+
+.sandbox-tab {
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--f-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        color var(--snap) var(--ease-enter),
+        border-color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter);
+}
+
+.sandbox-tab[aria-selected="true"] {
+    color: var(--ink);
+    background: var(--paper-raised);
+    border-color: var(--sun-line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sandbox-tab:hover:not([aria-selected="true"]) {
+        color: var(--ink);
+        border-color: var(--line);
+    }
+}
+
+.sandbox-tab:focus-visible {
+    outline: 2px solid var(--bone);
+    outline-offset: 2px;
+}
+
+.sandbox-meta {
+    font-family: var(--f-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+}
+
+.sandbox-panel[hidden] {
+    display: none;
+}
+
+.sandbox-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s3) var(--s5);
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--paper);
+}
+
+.sandbox-title {
+    font-family: var(--f-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-dim);
+}
+
+.sandbox-cmds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+}
+
+.sandbox-cmd-btn {
+    min-height: 36px;
+    padding: 0.3rem 0.7rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: var(--f-mono);
+    font-size: 0.6875rem;
+    color: var(--ink-dim);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        border-color var(--snap) var(--ease-enter),
+        color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter);
+}
+
+@media (max-width: 768px) {
+    .sandbox-cmd-btn {
+        min-height: 44px;
+    }
+}
+
+.sandbox-cmd-btn[aria-pressed="true"] {
+    border-color: var(--sun);
+    color: var(--sun);
+    background: var(--sun-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sandbox-cmd-btn:hover:not([aria-pressed="true"]) {
+        border-color: var(--line-strong);
+        color: var(--ink);
+    }
+}
+
+.sandbox-cmd-btn:focus-visible {
+    outline: 2px solid var(--bone);
+    outline-offset: 2px;
+}
+
+.sandbox-pre {
+    margin: 0;
+    padding: var(--s5);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    max-width: 100%;
+    white-space: pre;
 }

@@ -37,6 +37,8 @@
     /* Telemetry & Accent Signal */
     --sun:                 #ce5e32; /* Cinnabar / Amber Signal */
     --sun-glow:            rgba(206, 94, 50, 0.4);
+    --sun-soft:            color-mix(in srgb, var(--sun) 14%, transparent);
+    --sun-line:            color-mix(in srgb, var(--sun) 48%, transparent);
     
     /* Typography Stack */
     --f-display:           'Fraunces', ui-serif, Georgia, serif;
@@ -49,6 +51,7 @@
     --radius-md:           4px;
     --max:                 1240px;
     --wide:                1440px;
+    --header-h:            64px;
     --gutter:              clamp(1.25rem, 4vw, 3rem);
 
     /* Strict 8pt Spatial Scale (UI/UX ProMax Standard) */
@@ -70,6 +73,9 @@
     --ease-out:            cubic-bezier(0.215, 0.61, 0.355, 1);
     --ease-quad:           cubic-bezier(0.25, 0.46, 0.45, 0.94);
     --ease-fluid:          cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-enter:          cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-move:           cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-expo:           cubic-bezier(0.19, 1, 0.22, 1);
 
     --section-y:           clamp(3.5rem, 7vw, 6rem);
 }

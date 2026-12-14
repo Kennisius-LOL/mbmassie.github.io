@@ -1,59 +1,94 @@
 /**
- * NAVIGATION, RESPONSIVE DRAWER & SCROLL SPY
+ * NAVIGATION, RESPONSIVE DRAWER, SCROLL PROGRESS & HUD SCROLL SPY
  */
 export function initNavigation() {
     const navbar = document.getElementById('navbar');
     const burger = document.getElementById('burger');
     const sheet  = document.getElementById('sheet');
-    const navLinks = document.querySelectorAll('.hdr-link');
-    const sections = document.querySelectorAll('section[id]');
+    const navLinks = Array.from(document.querySelectorAll('.hdr-link'));
+    const hudTicks = Array.from(document.querySelectorAll('#hud-nav .hud-tick'));
+    const hudReadout = document.getElementById('hud-readout');
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
 
     if (!navbar) return;
 
-    // Navbar background & ScrollSpy on scroll
-    const onScroll = () => {
-        navbar.classList.toggle('solid', window.scrollY > 40);
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const totalCount = pad2(sections.length || 1);
+    let ticking = false;
 
-        // ScrollSpy
-        let currentSectionId = '';
-        const scrollPos = window.scrollY + 120;
+    const updateOnScroll = () => {
+        ticking = false;
+        const scrollY = window.scrollY;
+        navbar.classList.toggle('solid', scrollY > 40);
 
-        sections.forEach((sec) => {
-            const top = sec.offsetTop;
-            const height = sec.offsetHeight;
-            if (scrollPos >= top && scrollPos < top + height) {
-                currentSectionId = sec.getAttribute('id');
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+        navbar.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+        let activeIdx = 0;
+        const probe = scrollY + 140;
+        sections.forEach((sec, idx) => {
+            if (probe >= sec.offsetTop) {
+                activeIdx = idx;
             }
         });
+
+        const currentSection = sections[activeIdx];
+        const currentId = currentSection ? currentSection.getAttribute('id') : '';
 
         navLinks.forEach((link) => {
-            const href = link.getAttribute('href');
-            if (href === `#${currentSectionId}`) {
-                link.style.color = 'var(--ink)';
-            } else {
-                link.style.color = '';
-            }
+            const isActive = link.getAttribute('href') === `#${currentId}`;
+            link.style.color = isActive ? 'var(--ink)' : '';
         });
+
+        hudTicks.forEach((tick) => {
+            const isActive = tick.getAttribute('href') === `#${currentId}`;
+            tick.classList.toggle('active', isActive);
+        });
+
+        if (hudReadout && sections.length) {
+            hudReadout.textContent = `${pad2(activeIdx + 1)}/${totalCount}`;
+        }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const requestUpdate = () => {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateOnScroll);
+        }
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    updateOnScroll();
 
     if (!burger || !sheet) return;
 
-    // Mobile menu toggle
+    const closeDrawer = (restoreFocus = false) => {
+        burger.classList.remove('open');
+        sheet.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) burger.focus();
+    };
+
     burger.addEventListener('click', () => {
         const isOpen = burger.classList.toggle('open');
         sheet.classList.toggle('open', isOpen);
         burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
-    const sheetLinks = sheet.querySelectorAll('.sheet-link');
-    sheetLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-            burger.classList.remove('open');
-            sheet.classList.remove('open');
-            burger.setAttribute('aria-expanded', 'false');
-        });
+    sheet.querySelectorAll('.sheet-link').forEach((link) => {
+        link.addEventListener('click', () => closeDrawer(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sheet.classList.contains('open')) {
+            closeDrawer(true);
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (sheet.classList.contains('open') && !navbar.contains(e.target)) {
+            closeDrawer(false);
+        }
     });
 }

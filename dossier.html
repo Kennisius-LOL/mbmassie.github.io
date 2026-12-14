@@ -56,6 +56,7 @@
 
     <!-- ========== Right-Edge Vertical HUD Navigator (Ryoku Scroll Indicator) ========== -->
     <aside class="hud-nav" id="hud-nav" aria-label="Section Quick Nav">
+        <span class="hud-readout" id="hud-readout" aria-hidden="true">01/07</span>
         <a href="#home"       class="hud-tick active" title="Introduction" aria-label="Introduction"></a>
         <a href="#about"      class="hud-tick" title="Identity"     aria-label="Identity"></a>
         <a href="#experience" class="hud-tick" title="Timeline"     aria-label="Timeline"></a>
@@ -84,7 +85,7 @@
 
             <div class="hdr-actions">
                 <a href="index.html" class="rail-pill" title="View High-Performance Systems Landing Page" style="text-decoration: none;">
-                    <span>SERVICES LANDING ↗</span>
+                    <span>SERVICES LANDING →</span>
                 </a>
                 <div class="hdr-badge">
                     <span class="hero-live" aria-hidden="true"></span>
@@ -98,14 +99,19 @@
         </div>
 
         <nav class="sheet" id="sheet" aria-label="Mobile Navigation">
-            <a href="index.html" class="sheet-link" style="color: var(--sun);">Services Landing ↗</a>
-            <a href="#about"      class="sheet-link">About</a>
-            <a href="#experience" class="sheet-link">Experience</a>
-            <a href="#skills"     class="sheet-link">Skills</a>
-            <a href="#projects"   class="sheet-link">Projects</a>
-            <a href="#interests"  class="sheet-link">Philosophy</a>
-            <a href="#contact"    class="sheet-link">Contact</a>
+            <div class="sheet-inner">
+                <div class="sheet-links">
+                    <a href="index.html" class="sheet-link" style="color: var(--sun);">Services Landing →</a>
+                    <a href="#about"      class="sheet-link">About</a>
+                    <a href="#experience" class="sheet-link">Experience</a>
+                    <a href="#skills"     class="sheet-link">Skills</a>
+                    <a href="#projects"   class="sheet-link">Projects</a>
+                    <a href="#interests"  class="sheet-link">Philosophy</a>
+                    <a href="#contact"    class="sheet-link">Contact</a>
+                </div>
+            </div>
         </nav>
+        <div class="hdr-progress" aria-hidden="true"></div>
     </header>
 
     <main id="main-content">
@@ -115,94 +121,99 @@
             <div class="hero-halo" aria-hidden="true"></div>
             <div class="hero-watermark" aria-hidden="true" lang="ja">創</div>
 
-            <div class="wrap hero-in">
-                <!-- Left Dossier Column -->
-                <div class="hero-dossier">
-                    <div class="rail">
-                        <span class="rail-label">Core</span>
-                        <span class="rail-pill">Node.js</span>
-                        <span class="rail-pill">ES6+</span>
-                        <span class="rail-label" style="margin-left: 6px;">Target</span>
-                        <span class="rail-pill">CLI Tools</span>
-                        <span class="rail-pill">Sim OS</span>
-                    </div>
+            <div class="wrap">
+                <div class="hero-in">
+                    <!-- Left Dossier Column -->
+                    <div class="hero-dossier">
+                        <div class="eyebrow tag">
+                            <span class="jp" lang="ja">創</span>
+                            <span class="eye-label">· MASSIE 2.0 · ARCHITECTURAL SYSTEM</span>
+                        </div>
 
-                    <div class="eyebrow tag">
-                        <span class="jp" lang="ja">創</span>
-                        <span class="eye-label">· MASSIE 2.0 · ARCHITECTURAL SYSTEM</span>
-                    </div>
+                        <h1 class="hero-id">Mackenzie<br><em>Birly</em> Massie</h1>
 
-                    <h1 class="hero-id">Mackenzie<br>Birly Massie</h1>
+                        <div class="hero-subtitle">
+                            <span class="jp-motto" lang="ja">創と美のために</span>
+                            <span>for the sake of creation and craft</span>
+                        </div>
 
-                    <div class="hero-subtitle">
-                        <span class="jp-motto" lang="ja">創と美のために</span>
-                        <span>for the sake of creation and craft</span>
-                    </div>
+                        <div class="hero-telem">
+                            <span class="hero-live" aria-hidden="true"></span>
+                            <span>AVAILABLE FOR Q4 2026 CONTRACT WORK</span>
+                        </div>
 
-                    <div class="hero-telem">
-                        <span class="hero-live" aria-hidden="true"></span>
-                        <span>AVAILABLE FOR Q4 2026 CONTRACT WORK</span>
-                    </div>
+                        <div class="hero-specs hero-specs-grid specs">
+                            <div class="spec">
+                                <span class="spec__k">Focus</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">CLI tools, web applications, simulated environments</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec__k">Stack</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">JavaScript (ES6+), Node.js, Canvas &amp; DOM</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec__k">Delivery</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">Contract architecture, custom dev, systems design</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec__k">Status</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">Available · Independent / Remote Engagements</span>
+                            </div>
+                        </div>
 
-                    <div class="hero-specs specs">
-                        <div class="spec">
-                            <span class="spec__k">Focus</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">CLI tools, web applications, simulated environments</span>
+                        <div class="cli-box" id="cli-copy" data-command="git clone https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP.git" title="Click to copy repository clone command" role="button" tabindex="0">
+                            <span class="cli-prompt">$</span>
+                            <span class="cli-cmd">git clone .../steamforge-cli-WIP.git</span>
+                            <span class="cli-badge" id="cli-badge" aria-live="polite">COPY</span>
                         </div>
-                        <div class="spec">
-                            <span class="spec__k">Stack</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">JavaScript (ES6+), Node.js, Canvas &amp; DOM</span>
-                        </div>
-                        <div class="spec">
-                            <span class="spec__k">Delivery</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">Contract architecture, custom development, systems design</span>
-                        </div>
-                        <div class="spec">
-                            <span class="spec__k">Status</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">Available · Independent / Remote Contract Engagements</span>
-                        </div>
-                    </div>
 
-                    <div class="hero-vitals vitals blueprint-card">
-                        <div class="vital">
-                            <span class="vital__n">4+</span>
-                            <span class="vital__l">Years Active</span>
-                        </div>
-                        <div class="vital">
-                            <span class="vital__n">10+</span>
-                            <span class="vital__l">Projects Delivered</span>
-                        </div>
-                        <div class="vital">
-                            <span class="vital__n">0%</span>
-                            <span class="vital__l">External Bloat</span>
-                        </div>
-                        <div class="vital">
-                            <span class="vital__n">100%</span>
-                            <span class="vital__l">Handcrafted</span>
+                        <div class="hero-cta">
+                            <a href="index.html" class="btn btn-lg btn-solid">Services Landing →</a>
+                            <a href="#projects" class="btn btn-lg btn-outline">View Work</a>
+                            <a href="#contact"  class="btn btn-lg btn-outline">Get in Touch</a>
                         </div>
                     </div>
 
-                    <div class="cli-box" id="cli-copy" data-command="git clone https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP.git" title="Click to copy repository clone command" role="button" tabindex="0">
-                        <span class="cli-prompt">$</span>
-                        <span class="cli-cmd">git clone .../steamforge-cli-WIP.git</span>
-                        <span class="cli-badge" id="cli-badge">COPY</span>
-                    </div>
-
-                    <div class="hero-cta">
-                        <a href="index.html" class="btn btn-lg btn-solid">Services Landing ↗</a>
-                        <a href="#projects" class="btn btn-lg btn-outline">View Work</a>
-                        <a href="#contact"  class="btn btn-lg btn-outline">Get in Touch</a>
+                    <!-- Right Hero Artwork (Hermodorus of Salamis Dithered Statue inside Orbital Reticle) -->
+                    <div class="hero-art-col" aria-hidden="true">
+                        <div class="hero-art-wrap">
+                            <div class="specimen-frame">
+                                <svg viewBox="0 0 400 400" class="specimen-reticle" aria-hidden="true">
+                                    <circle cx="200" cy="200" r="174" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"></circle>
+                                    <circle cx="200" cy="200" r="146" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.75"></circle>
+                                    <line x1="200" y1="14" x2="200" y2="34" stroke="#ce5e32" stroke-width="1.5"></line>
+                                    <line x1="200" y1="366" x2="200" y2="386" stroke="#ce5e32" stroke-width="1.5"></line>
+                                    <line x1="14" y1="200" x2="34" y2="200" stroke="#ce5e32" stroke-width="1.5"></line>
+                                    <line x1="366" y1="200" x2="386" y2="200" stroke="#ce5e32" stroke-width="1.5"></line>
+                                </svg>
+                                <span class="specimen-tag specimen-tag--tl">CORE // NODE.JS · ES6+</span>
+                                <img src="assets/hermodorus_dither.png" alt="Classical Greco-Roman marble bust representing Hermodorus of Salamis in halftone dither" class="hero-art-img" width="512" height="512">
+                                <span class="specimen-tag specimen-tag--br">TARGET // CLI · SIM OS</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right Hero Artwork (Hermodorus of Salamis Dithered Statue) -->
-                <div class="hero-art-col" aria-hidden="true">
-                    <div class="hero-art-wrap">
-                        <img src="assets/hermodorus_dither.png" alt="Classical Greco-Roman marble bust representing Hermodorus of Salamis in halftone dither" class="hero-art-img" width="512" height="512">
+                <div class="hero-vitals vitals hero-vitals-strip blueprint-card">
+                    <div class="vital">
+                        <span class="vital__n">4+</span>
+                        <span class="vital__l">Years Active</span>
+                    </div>
+                    <div class="vital">
+                        <span class="vital__n">10+</span>
+                        <span class="vital__l">Projects Delivered</span>
+                    </div>
+                    <div class="vital vital--accent">
+                        <span class="vital__n">0%</span>
+                        <span class="vital__l">External Bloat</span>
+                    </div>
+                    <div class="vital">
+                        <span class="vital__n">100%</span>
+                        <span class="vital__l">Handcrafted</span>
                     </div>
                 </div>
             </div>
@@ -260,7 +271,7 @@
                     <span class="sheet-head__kanji" lang="ja">歴</span>
                 </div>
 
-                <h2 class="section-h reveal">Work history.</h2>
+                <h2 class="section-h reveal">Work <em>history</em>.</h2>
 
                 <div class="exp-list">
                     <div class="exp-entry reveal">
@@ -299,7 +310,7 @@
                     <span class="sheet-head__kanji" lang="ja">術</span>
                 </div>
 
-                <h2 class="section-h reveal">What I work with.</h2>
+                <h2 class="section-h reveal">What I <em>work</em> with.</h2>
 
                 <div class="skills-grid">
                     <div class="reveal">
@@ -334,7 +345,7 @@
                     <span class="sheet-head__kanji" lang="ja">作</span>
                 </div>
 
-                <h2 class="section-h reveal">Selected builds.</h2>
+                <h2 class="section-h reveal">Selected <em>builds</em>.</h2>
 
                 <div class="projects-grid">
                     <div class="card project blueprint-card reveal">
@@ -416,6 +427,50 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Interactive Build Proof Sandbox -->
+                <div class="sandbox-shell blueprint-card reveal" id="build-sandbox">
+                    <div class="sandbox-header">
+                        <div class="sandbox-tabs" role="tablist" aria-label="Interactive Build Proof Sandboxes">
+                            <button type="button" role="tab" id="sandbox-tab-cli" class="sandbox-tab" aria-selected="true" aria-controls="sandbox-panel-cli" tabindex="0">MOD.01 // STEAMFORGE CLI</button>
+                            <button type="button" role="tab" id="sandbox-tab-vos" class="sandbox-tab" aria-selected="false" aria-controls="sandbox-panel-vos" tabindex="-1">MOD.02 // CHRONOS VIRTUAL OS</button>
+                        </div>
+                        <span class="sandbox-meta">INTERACTIVE SANDBOX // ZERO EXTERNAL RUNTIME</span>
+                    </div>
+
+                    <div role="tabpanel" id="sandbox-panel-cli" class="sandbox-panel" aria-labelledby="sandbox-tab-cli" tabindex="0">
+                        <div class="sandbox-bar">
+                            <span class="sandbox-title">steamforge-cli // deterministic stdout preview</span>
+                            <div class="sandbox-cmds" role="group" aria-label="SteamForge CLI commands">
+                                <button type="button" class="sandbox-cmd-btn" data-cli-cmd="help" aria-pressed="false">--help</button>
+                                <button type="button" class="sandbox-cmd-btn" data-cli-cmd="inspect" aria-pressed="true">inspect</button>
+                                <button type="button" class="sandbox-cmd-btn" data-cli-cmd="bench" aria-pressed="false">bench</button>
+                            </div>
+                        </div>
+                        <pre class="sandbox-pre" id="sandbox-cli-out" aria-live="polite">$ steamforge inspect --tree --deterministic
+[ok] manifest resolved in 14.2ms (0 external telemetry)
+├── core/stream-bus.mjs      (1.8 KB · 100% cov)
+├── core/pipeline-runner.mjs (2.4 KB · 100% cov)
+└── bin/steamforge.mjs       (0.9 KB · ESM)
+[status] deterministic stdout verified · exit 0</pre>
+                    </div>
+
+                    <div role="tabpanel" id="sandbox-panel-vos" class="sandbox-panel" aria-labelledby="sandbox-tab-vos" tabindex="0" hidden>
+                        <div class="sandbox-bar">
+                            <span class="sandbox-title">chronos-os // vanilla es6+ kernel bus</span>
+                            <div class="sandbox-cmds" role="group" aria-label="Chronos OS commands">
+                                <button type="button" class="sandbox-cmd-btn" data-vos-cmd="proc" aria-pressed="true">proc-tree</button>
+                                <button type="button" class="sandbox-cmd-btn" data-vos-cmd="vfs" aria-pressed="false">vfs-mount</button>
+                                <button type="button" class="sandbox-cmd-btn" data-vos-cmd="frame" aria-pressed="false">frame-budget</button>
+                            </div>
+                        </div>
+                        <pre class="sandbox-pre" id="sandbox-vos-out" aria-live="polite">PID   STATE     FRAME    MODULE
+001   RUNNING   11.4ms   wm-compositor.js
+002   RUNNING   02.1ms   vfs-memory-bus.js
+003   IDLE      00.4ms   microtask-scheduler.js
+[telemetry] 60fps locked · 0 framework dependencies</pre>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -428,7 +483,7 @@
                     <span class="sheet-head__kanji" lang="ja">道</span>
                 </div>
 
-                <h2 class="section-h reveal">Mental models &amp; discipline.</h2>
+                <h2 class="section-h reveal">Mental models &amp; <em>discipline</em>.</h2>
 
                 <div class="bg-grid">
                     <div class="card archetype-card blueprint-card reveal">
@@ -526,7 +581,7 @@
 
                 <div class="contact-grid">
                     <div class="reveal">
-                        <h2 class="contact-stmt">Let's work together.</h2>
+                        <h2 class="contact-stmt">Let's work <em>together</em>.</h2>
                         <p class="contact-lede">
                             Open for freelance projects and contract architecture. Send a message through the secure dispatch terminal, or reach out directly via phone or email.
                         </p>
@@ -655,7 +710,7 @@
                     <div>
                         <div class="ftr-col-h">Navigate</div>
                         <div class="ftr-col-list">
-                            <a href="index.html" class="ftr-link" style="color: var(--sun);">Services Landing ↗</a>
+                            <a href="index.html" class="ftr-link" style="color: var(--sun);">Services Landing →</a>
                             <a href="#about"      class="ftr-link">About</a>
                             <a href="#experience" class="ftr-link">Experience</a>
                             <a href="#skills"     class="ftr-link">Skills</a>

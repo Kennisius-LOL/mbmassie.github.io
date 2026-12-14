@@ -57,6 +57,7 @@
 
     <!-- ========== Right-Edge Vertical HUD Navigator ========== -->
     <aside class="hud-nav" id="hud-nav" aria-label="Section Quick Nav">
+        <span class="hud-readout" id="hud-readout" aria-hidden="true">01/08</span>
         <a href="#home"          class="hud-tick active" title="Introduction"   aria-label="Introduction"></a>
         <a href="#solutions"     class="hud-tick"        title="Solutions"      aria-label="Solutions"></a>
         <a href="#builds"        class="hud-tick"        title="Builds"         aria-label="Builds"></a>
@@ -86,7 +87,7 @@
 
             <div class="hdr-actions">
                 <a href="dossier.html" class="rail-pill" title="View Full Architectural Dossier and Timeline" style="text-decoration: none;">
-                    <span>CV DOSSIER ↗</span>
+                    <span>CV DOSSIER →</span>
                 </a>
                 <div class="hdr-badge">
                     <span class="hero-live" aria-hidden="true"></span>
@@ -100,14 +101,19 @@
         </div>
 
         <nav class="sheet" id="sheet" aria-label="Mobile Navigation">
-            <a href="#solutions"     class="sheet-link">Solutions</a>
-            <a href="#builds"        class="sheet-link">Builds</a>
-            <a href="#protocol"      class="sheet-link">Protocol</a>
-            <a href="#engagement"    class="sheet-link">Engagement</a>
-            <a href="#faq"           class="sheet-link">FAQ</a>
-            <a href="#contact"       class="sheet-link">Dispatch</a>
-            <a href="dossier.html"   class="sheet-link">Full CV Dossier ↗</a>
+            <div class="sheet-inner">
+                <div class="sheet-links">
+                    <a href="#solutions"     class="sheet-link">Solutions</a>
+                    <a href="#builds"        class="sheet-link">Builds</a>
+                    <a href="#protocol"      class="sheet-link">Protocol</a>
+                    <a href="#engagement"    class="sheet-link">Engagement</a>
+                    <a href="#faq"           class="sheet-link">FAQ</a>
+                    <a href="#contact"       class="sheet-link">Dispatch</a>
+                    <a href="dossier.html"   class="sheet-link">Full CV Dossier →</a>
+                </div>
+            </div>
         </nav>
+        <div class="hdr-progress" aria-hidden="true"></div>
     </header>
 
     <main id="main-content">
@@ -117,99 +123,103 @@
             <div class="hero-halo" aria-hidden="true"></div>
             <div class="hero-watermark" aria-hidden="true" lang="ja">創</div>
 
-            <div class="wrap hero-in">
-                <!-- Left Dossier Column -->
-                <div class="hero-dossier">
-                    <div class="rail">
-                        <span class="rail-label">Core</span>
-                        <span class="rail-pill">Node.js</span>
-                        <span class="rail-pill">ES6+</span>
-                        <span class="rail-label" style="margin-left: 6px;">Target</span>
-                        <span class="rail-pill">CLI Automation</span>
-                        <span class="rail-pill">Sim OS</span>
-                        <span class="rail-pill">Security</span>
-                    </div>
-
-                    <div class="eyebrow tag">
-                        <span class="jp" lang="ja">創</span>
-                        <span class="eye-label">· MASSIE 2.0 · SYSTEMS ARCHITECTURE &amp; CONTRACT ENGINEERING</span>
-                    </div>
-
-                    <h1 class="hero-id">High-Performance<br>Systems &amp; Tooling.</h1>
-
-                    <div class="hero-subtitle">
-                        <span class="jp-motto" lang="ja">創と美のために</span>
-                        <span>for the sake of creation and craft</span>
-                    </div>
-
-                    <div class="hero-telem">
-                        <span class="hero-live" aria-hidden="true"></span>
-                        <span>AVAILABLE FOR Q4 2026 CONTRACT WORK &amp; AUDITS</span>
-                    </div>
-
-                    <p class="about-lede" style="margin-bottom: var(--s4); max-width: 620px;">
-                        Zero bloat. Sub-50ms CLI execution. Handcrafted web simulations. I engineer resilient developer tools, virtual environments, and scalable full-stack applications for engineering teams who demand precision over boilerplate.
-                    </p>
-
-                    <div class="hero-specs specs">
-                        <div class="spec">
-                            <span class="spec__k">Offerings</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">Custom CLI suites, browser OS simulations, architecture audits</span>
+            <div class="wrap">
+                <div class="hero-in">
+                    <!-- Left Dossier Column -->
+                    <div class="hero-dossier">
+                        <div class="eyebrow tag">
+                            <span class="jp" lang="ja">創</span>
+                            <span class="eye-label">· MASSIE 2.0 · SYSTEMS ARCHITECTURE &amp; CONTRACT ENGINEERING</span>
                         </div>
-                        <div class="spec">
-                            <span class="spec__k">Philosophy</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">Zero external bloat · Sub-50ms boot times · Deterministic state</span>
-                        </div>
-                        <div class="spec">
-                            <span class="spec__k">Turnaround</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">Rapid 1–2 week sprints or ongoing contract engagements</span>
-                        </div>
-                        <div class="spec">
-                            <span class="spec__k">Engagement</span>
-                            <span class="spec__lead"></span>
-                            <span class="spec__v">Independent Contractor · Remote · Worldwide Availability</span>
-                        </div>
-                    </div>
 
-                    <div class="hero-vitals vitals blueprint-card">
-                        <div class="vital">
-                            <span class="vital__n">0%</span>
-                            <span class="vital__l">External Bloat</span>
+                        <h1 class="hero-id">High-Performance<br><em>Systems</em> &amp; Tooling.</h1>
+
+                        <div class="hero-subtitle">
+                            <span class="jp-motto" lang="ja">創と美のために</span>
+                            <span>for the sake of creation and craft</span>
                         </div>
-                        <div class="vital">
-                            <span class="vital__n">&lt;16ms</span>
-                            <span class="vital__l">Sim Frame Time</span>
+
+                        <div class="hero-telem">
+                            <span class="hero-live" aria-hidden="true"></span>
+                            <span>AVAILABLE FOR Q4 2026 CONTRACT WORK &amp; AUDITS</span>
                         </div>
-                        <div class="vital">
-                            <span class="vital__n">&lt;50ms</span>
-                            <span class="vital__l">CLI Boot Latency</span>
+
+                        <p class="about-lede" style="margin-bottom: var(--s4); max-width: 600px;">
+                            Zero bloat. Sub-50ms CLI execution. Handcrafted web simulations. I engineer resilient developer tools, virtual environments, and scalable full-stack applications for engineering teams who demand precision over boilerplate.
+                        </p>
+
+                        <div class="hero-specs hero-specs-grid specs">
+                            <div class="spec">
+                                <span class="spec__k">Offerings</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">Custom CLI suites, browser OS sims, audits</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec__k">Philosophy</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">Zero bloat · Sub-50ms boot · Deterministic state</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec__k">Turnaround</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">Rapid 1–2 week sprints or ongoing retainers</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec__k">Engagement</span>
+                                <span class="spec__lead"></span>
+                                <span class="spec__v">Independent Contractor · Remote · Worldwide</span>
+                            </div>
                         </div>
-                        <div class="vital">
-                            <span class="vital__n">100%</span>
-                            <span class="vital__l">Handcrafted Code</span>
+
+                        <div class="cli-box" id="cli-copy" data-command="git clone https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP.git" title="Click to copy repository clone command" role="button" tabindex="0">
+                            <span class="cli-prompt">$</span>
+                            <span class="cli-cmd">git clone .../steamforge-cli-WIP.git</span>
+                            <span class="cli-badge" id="cli-badge" aria-live="polite">COPY</span>
+                        </div>
+
+                        <div class="hero-cta">
+                            <a href="#contact" class="btn btn-lg btn-solid">Initiate Dispatch</a>
+                            <a href="#builds"  class="btn btn-lg btn-outline">Explore Builds</a>
+                            <a href="dossier.html" class="btn btn-lg btn-outline" title="Full Résumé &amp; Dossier">Full CV Dossier →</a>
                         </div>
                     </div>
 
-                    <div class="cli-box" id="cli-copy" data-command="git clone https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP.git" title="Click to copy repository clone command" role="button" tabindex="0">
-                        <span class="cli-prompt">$</span>
-                        <span class="cli-cmd">git clone .../steamforge-cli-WIP.git</span>
-                        <span class="cli-badge" id="cli-badge">COPY</span>
-                    </div>
-
-                    <div class="hero-cta">
-                        <a href="#contact" class="btn btn-lg btn-solid">Initiate Dispatch</a>
-                        <a href="#builds"  class="btn btn-lg btn-outline">Explore Builds</a>
-                        <a href="dossier.html" class="btn btn-lg btn-outline" title="Full Résumé &amp; Dossier">Full CV Dossier ↗</a>
+                    <!-- Right Hero Artwork (Hermodorus of Salamis Dithered Statue inside Orbital Reticle) -->
+                    <div class="hero-art-col" aria-hidden="true">
+                        <div class="hero-art-wrap">
+                            <div class="specimen-frame">
+                                <svg viewBox="0 0 400 400" class="specimen-reticle" aria-hidden="true">
+                                    <circle cx="200" cy="200" r="174" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"></circle>
+                                    <circle cx="200" cy="200" r="146" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.75"></circle>
+                                    <line x1="200" y1="14" x2="200" y2="34" stroke="#ce5e32" stroke-width="1.5"></line>
+                                    <line x1="200" y1="366" x2="200" y2="386" stroke="#ce5e32" stroke-width="1.5"></line>
+                                    <line x1="14" y1="200" x2="34" y2="200" stroke="#ce5e32" stroke-width="1.5"></line>
+                                    <line x1="366" y1="200" x2="386" y2="200" stroke="#ce5e32" stroke-width="1.5"></line>
+                                </svg>
+                                <span class="specimen-tag specimen-tag--tl">CORE // NODE.JS · ES6+</span>
+                                <img src="assets/hermodorus_dither.png" alt="Classical Greco-Roman marble bust representing Hermodorus of Salamis in halftone dither" class="hero-art-img" width="512" height="512">
+                                <span class="specimen-tag specimen-tag--br">TARGET // CLI · SIM OS · SEC</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right Hero Artwork (Hermodorus of Salamis Dithered Statue) -->
-                <div class="hero-art-col" aria-hidden="true">
-                    <div class="hero-art-wrap">
-                        <img src="assets/hermodorus_dither.png" alt="Classical Greco-Roman marble bust representing Hermodorus of Salamis in halftone dither" class="hero-art-img" width="512" height="512">
+                <div class="hero-vitals vitals hero-vitals-strip blueprint-card">
+                    <div class="vital vital--accent">
+                        <span class="vital__n">0%</span>
+                        <span class="vital__l">External Bloat</span>
+                    </div>
+                    <div class="vital">
+                        <span class="vital__n">&lt;16ms</span>
+                        <span class="vital__l">Sim Frame Time</span>
+                    </div>
+                    <div class="vital">
+                        <span class="vital__n">&lt;50ms</span>
+                        <span class="vital__l">CLI Boot Latency</span>
+                    </div>
+                    <div class="vital">
+                        <span class="vital__n">100%</span>
+                        <span class="vital__l">Handcrafted Code</span>
                     </div>
                 </div>
             </div>
@@ -225,7 +235,7 @@
                 </div>
 
                 <div class="reveal">
-                    <h2 class="section-h">Engineering without compromise.</h2>
+                    <h2 class="section-h">Engineering without <em>compromise</em>.</h2>
                     <p class="about-lede" style="max-width: 720px;">
                         Every line of code is structured to solve fundamental engineering constraints: reducing latency, eliminating framework overhead, and producing deterministic systems that scale predictably.
                     </p>
@@ -365,7 +375,7 @@
                 </div>
 
                 <div class="reveal">
-                    <h2 class="section-h">Selected system builds.</h2>
+                    <h2 class="section-h">Selected system <em>builds</em>.</h2>
                     <p class="about-lede" style="max-width: 720px;">
                         Real, tested systems deployed with full source code. Inspect the architecture and benchmarks directly.
                     </p>
@@ -545,7 +555,7 @@
                 </div>
 
                 <div class="reveal">
-                    <h2 class="section-h">How systems are delivered.</h2>
+                    <h2 class="section-h">How systems are <em>delivered</em>.</h2>
                     <p class="about-lede" style="max-width: 720px;">
                         No guesswork. Every contract follows a rigorous, four-stage architectural protocol that guarantees deterministic timelines, transparent progress, and production stability.
                     </p>
@@ -605,7 +615,7 @@
                 </div>
 
                 <div class="reveal">
-                    <h2 class="section-h">Axioms that govern execution.</h2>
+                    <h2 class="section-h">Axioms that govern <em>execution</em>.</h2>
                     <p class="about-lede" style="max-width: 720px;">
                         Software architecture mirrors classical structural craft: clean separation of concerns, modular interlocking units, and total clarity under scrutiny.
                     </p>
@@ -706,7 +716,7 @@
                 </div>
 
                 <div class="reveal">
-                    <h2 class="section-h">Transparent contract models.</h2>
+                    <h2 class="section-h">Transparent contract <em>models</em>.</h2>
                     <p class="about-lede" style="max-width: 720px;">
                         Straightforward engagements tailored for founders, technical leads, and engineering teams. No agency layers or surprise markups.
                     </p>
@@ -727,7 +737,7 @@
                             <li class="tier-item">Security &amp; CSP policy vulnerability report</li>
                             <li class="tier-item">Actionable step-by-step remediation blueprint</li>
                         </ul>
-                        <a href="#contact" class="btn btn-outline tier-cta">Request Audit</a>
+                        <a href="#contact" class="btn btn-outline tier-cta" data-select-tier="Architecture Audit">Request Audit</a>
                     </div>
 
                     <!-- Tier 2 (Featured) -->
@@ -746,7 +756,7 @@
                             <li class="tier-item">Direct developer-to-developer comms (WhatsApp/Call)</li>
                             <li class="tier-item">Complete documentation &amp; handover briefing</li>
                         </ul>
-                        <a href="#contact" class="btn btn-solid tier-cta">Book Sprint</a>
+                        <a href="#contact" class="btn btn-solid tier-cta" data-select-tier="Focused Sprint Contract">Book Sprint</a>
                     </div>
 
                     <!-- Tier 3 -->
@@ -763,7 +773,7 @@
                             <li class="tier-item">Continuous supply-chain &amp; performance monitoring</li>
                             <li class="tier-item">Guaranteed availability &amp; dedicated priority response</li>
                         </ul>
-                        <a href="#contact" class="btn btn-outline tier-cta">Inquire Retainer</a>
+                        <a href="#contact" class="btn btn-outline tier-cta" data-select-tier="Custom Systems Retainer">Inquire Retainer</a>
                     </div>
                 </div>
 
@@ -803,7 +813,7 @@
                 </div>
 
                 <div class="reveal">
-                    <h2 class="section-h">Common inquiries.</h2>
+                    <h2 class="section-h">Common <em>inquiries</em>.</h2>
                     <p class="about-lede" style="max-width: 720px;">
                         Quick answers to practical questions regarding contracts, tech stack preferences, and delivery expectations.
                     </p>
@@ -817,7 +827,9 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-content">
-                            Most agencies stitch together heavy, bloated frameworks and dozens of third-party npm packages that introduce security liabilities and slow down execution. I engineer handcrafted systems in vanilla ES6+ and native Node.js streams. This results in sub-50ms CLI execution, 60fps browser simulations, zero third-party telemetry, and codebases other engineers can maintain without frustration.
+                            <div class="faq-content-inner">
+                                Most agencies stitch together heavy, bloated frameworks and dozens of third-party npm packages that introduce security liabilities and slow down execution. I engineer handcrafted systems in vanilla ES6+ and native Node.js streams. This results in sub-50ms CLI execution, 60fps browser simulations, zero third-party telemetry, and codebases other engineers can maintain without frustration.
+                            </div>
                         </div>
                     </div>
 
@@ -828,7 +840,9 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-content">
-                            Architecture Audits (Tier 1) can begin within 24 to 48 hours of intake, with complete findings delivered in 3 to 5 business days. Dedicated Sprint Contracts (Tier 2) are typically scheduled within one business week following blueprint sign-off.
+                            <div class="faq-content-inner">
+                                Architecture Audits (Tier 1) can begin within 24 to 48 hours of intake, with complete findings delivered in 3 to 5 business days. Dedicated Sprint Contracts (Tier 2) are typically scheduled within one business week following blueprint sign-off.
+                            </div>
                         </div>
                     </div>
 
@@ -839,7 +853,9 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-content">
-                            My core competencies center around JavaScript (ES6+), Node.js runtimes, Canvas 2D / WebGL contexts, modern CSS3 token architectures (using color-mix and dynamic alpha blending), HTML5 DOM APIs, Python Textual/Rich for terminal utilities, and SQL/PostgreSQL database structures.
+                            <div class="faq-content-inner">
+                                My core competencies center around JavaScript (ES6+), Node.js runtimes, Canvas 2D / WebGL contexts, modern CSS3 token architectures (using color-mix and dynamic alpha blending), HTML5 DOM APIs, Python Textual/Rich for terminal utilities, and SQL/PostgreSQL database structures.
+                            </div>
                         </div>
                     </div>
 
@@ -850,7 +866,9 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-content">
-                            Clients receive direct access to my hotline (phone and WhatsApp) alongside asynchronous updates via Git commits and secure email dispatch. You will always communicate directly with the engineer building your system—never through an account manager.
+                            <div class="faq-content-inner">
+                                Clients receive direct access to my hotline (phone and WhatsApp) alongside asynchronous updates via Git commits and secure email dispatch. You will always communicate directly with the engineer building your system—never through an account manager.
+                            </div>
                         </div>
                     </div>
 
@@ -861,7 +879,9 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-content">
-                            Every system built complies strictly with Indonesian UU PDP No. 27/2022 and EU GDPR principles: affirmative consent requirements, strict zero-telemetry defaults, anti-spam honeypot guards, and comprehensive Content Security Policy (CSP) headers.
+                            <div class="faq-content-inner">
+                                Every system built complies strictly with Indonesian UU PDP No. 27/2022 and EU GDPR principles: affirmative consent requirements, strict zero-telemetry defaults, anti-spam honeypot guards, and comprehensive Content Security Policy (CSP) headers.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -872,7 +892,7 @@
                         <div class="dossier-banner-title">Prefer to inspect the chronological résumé and comprehensive work history?</div>
                         <div class="dossier-banner-desc">Explore the complete deep architectural dossier, career timeline, and skill breakdown.</div>
                     </div>
-                    <a href="dossier.html" class="btn btn-outline" style="white-space: nowrap;">View Full CV Dossier ↗</a>
+                    <a href="dossier.html" class="btn btn-outline" style="white-space: nowrap;">View Full CV Dossier →</a>
                 </div>
             </div>
         </section>
@@ -888,10 +908,40 @@
 
                 <div class="contact-grid">
                     <div class="reveal">
-                        <h2 class="contact-stmt">Initiate a contract.</h2>
+                        <h2 class="contact-stmt">Initiate a <em>contract</em>.</h2>
                         <p class="contact-lede">
-                            Available for Q4 2026 contract work, dedicated tooling sprints, and comprehensive architecture audits. Dispatch a brief below or call directly.
+                            Available for Q4 2026 contract work, dedicated tooling sprints, and comprehensive architecture audits. Configure deliverables below or reach out directly.
                         </p>
+
+                        <!-- Interactive Scope Estimator (Syncs to Contact Form) -->
+                        <div class="scope-estimator blueprint-card" id="scope-estimator">
+                            <div class="estimator-head">
+                                <span class="estimator-k">SCOPE ESTIMATOR // PRE-FILL</span>
+                                <span class="estimator-tier" id="est-tier-badge">Focused Sprint Contract</span>
+                            </div>
+                            <div class="estimator-pills" role="group" aria-label="Select Deliverables">
+                                <button type="button" class="estimator-pill" data-deliverable="CLI Tooling" data-weeks="2" aria-pressed="true">
+                                    <span>CLI Tooling</span>
+                                    <span class="estimator-pill-delta">+2w</span>
+                                </button>
+                                <button type="button" class="estimator-pill" data-deliverable="Virtual OS / UI" data-weeks="3" aria-pressed="false">
+                                    <span>Virtual OS / UI</span>
+                                    <span class="estimator-pill-delta">+3w</span>
+                                </button>
+                                <button type="button" class="estimator-pill" data-deliverable="Security Audit" data-weeks="1" aria-pressed="false">
+                                    <span>Security Audit</span>
+                                    <span class="estimator-pill-delta">+1w</span>
+                                </button>
+                                <button type="button" class="estimator-pill" data-deliverable="Full-Stack Module" data-weeks="4" aria-pressed="false">
+                                    <span>Full-Stack Module</span>
+                                    <span class="estimator-pill-delta">+4w</span>
+                                </button>
+                            </div>
+                            <div class="estimator-summary">
+                                <span class="estimator-label">Estimated Horizon</span>
+                                <span class="estimator-val" id="est-horizon" aria-live="polite">2 Weeks · 1 Deliverable</span>
+                            </div>
+                        </div>
 
                         <div class="contact-direct-card">
                             <span class="contact-direct-k">DIRECT COMMS / HOTLINE</span>
@@ -931,6 +981,9 @@
                         <input type="hidden" name="_captcha" value="true">
                         <input type="hidden" name="_template" value="table">
                         <input type="hidden" name="_consent_status" value="Verified Affirmative Consent (UU PDP & GDPR)">
+                        <input type="hidden" name="engagement_tier" id="input-engagement-tier" value="Focused Sprint Contract">
+                        <input type="hidden" name="selected_deliverables" id="input-selected-deliverables" value="CLI Tooling">
+                        <input type="hidden" name="estimated_horizon" id="input-estimated-horizon" value="2 Weeks">
                         <!-- Anti-Spam Honeypot Field -->
                         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -1023,7 +1076,7 @@
                             <a href="#engagement"    class="ftr-link">Engagement</a>
                             <a href="#faq"           class="ftr-link">FAQ</a>
                             <a href="#contact"       class="ftr-link">Dispatch</a>
-                            <a href="dossier.html"   class="ftr-link">Full CV Dossier ↗</a>
+                            <a href="dossier.html"   class="ftr-link">Full CV Dossier →</a>
                         </div>
                     </div>
                     <div>

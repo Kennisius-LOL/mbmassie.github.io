@@ -26,6 +26,19 @@
     border-bottom-color: var(--line);
 }
 
+.hdr-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--sun);
+    transform-origin: left;
+    transform: scaleX(var(--scroll-progress, 0));
+    pointer-events: none;
+    opacity: 0.85;
+}
+
 .hdr-in {
     display: flex;
     align-items: center;
@@ -77,10 +90,7 @@
 .hdr-nav {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2vw, 2rem);
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    gap: clamp(0.875rem, 1.8vw, 1.75rem);
 }
 
 .hdr-link {
@@ -150,55 +160,90 @@
 .burger {
     display: none;
     background: none;
-    border: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     cursor: pointer;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     position: relative;
+    touch-action: manipulation;
+    transition: border-color var(--snap) var(--ease-enter);
+}
+
+.burger:focus-visible {
+    outline: 2px solid var(--bone);
+    outline-offset: 2px;
 }
 
 .burger span {
     position: absolute;
-    left: 6px;
-    right: 6px;
+    left: 11px;
+    right: 11px;
     height: 1.5px;
     background: var(--ink);
     transition:
-        transform var(--move) var(--ease-out),
+        transform var(--move) var(--ease-enter),
         opacity   var(--snap);
 }
 
 .burger span:first-child {
-    top: 12px;
+    top: 17px;
 }
 
 .burger span:last-child {
-    bottom: 12px;
+    bottom: 17px;
 }
 
 .burger.open span:first-child {
-    transform: translateY(3.5px) rotate(45deg);
+    transform: translateY(4.25px) rotate(45deg);
 }
 
 .burger.open span:last-child {
-    transform: translateY(-3.5px) rotate(-45deg);
+    transform: translateY(-4.25px) rotate(-45deg);
 }
 
 .sheet {
-    display: none;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
     background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    padding: var(--s2) var(--gutter) var(--s5);
+    border-bottom: 1px solid transparent;
+    transition:
+        grid-template-rows 240ms var(--ease-move),
+        opacity 180ms var(--ease-enter),
+        border-color 180ms var(--ease-enter),
+        visibility 0s linear 240ms;
 }
 
 .sheet.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    border-bottom-color: var(--line);
+    transition:
+        grid-template-rows 240ms var(--ease-move),
+        opacity 180ms var(--ease-enter),
+        border-color 180ms var(--ease-enter),
+        visibility 0s;
+}
+
+.sheet-inner {
+    overflow: hidden;
+}
+
+.sheet-links {
     display: flex;
+    flex-direction: column;
+    padding: var(--s2) var(--gutter) var(--s5);
 }
 
 .sheet-link {
-    display: block;
-    padding: 0.875rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0.625rem 0;
     border-bottom: 1px solid var(--line-soft);
     font-family: var(--f-mono);
     font-size: 0.75rem;
@@ -206,10 +251,12 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-dim);
-    transition: color var(--snap) var(--ease-quad);
+    touch-action: manipulation;
+    transition: color var(--snap) var(--ease-enter);
 }
 
-.sheet-link:hover {
+.sheet-link:hover,
+.sheet-link:focus-visible {
     color: var(--ink);
 }
 
@@ -354,7 +401,33 @@
     margin-top: var(--s5);
 }
 
-/* Right Column Hero Artwork */
+.hero-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s5);
+    border-top: 1px solid var(--line-soft);
+    margin-block: var(--s4);
+}
+
+.hero-specs-grid .spec {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-block: 0.55rem;
+}
+
+.hero-specs-grid .spec__lead {
+    display: none;
+}
+
+.hero-specs-grid .spec__v {
+    text-align: left;
+    white-space: normal;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+/* Right Column Hero Artwork (Orbital Architectural Specimen Frame) */
 .hero-art-col {
     position: relative;
     display: flex;
@@ -366,19 +439,77 @@
 .hero-art-wrap {
     position: relative;
     width: 100%;
-    max-width: 480px;
+    max-width: 440px;
     aspect-ratio: 1;
 }
 
-.hero-art-img {
+.specimen-frame {
+    position: relative;
     width: 100%;
     height: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background-color: var(--paper-raised);
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s5);
+    overflow: hidden;
+}
+
+.specimen-reticle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    animation: haloRotate 110s linear infinite;
+}
+
+.specimen-tag {
+    position: absolute;
+    font-family: var(--f-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-dim);
+    z-index: 3;
+}
+
+.specimen-tag--tl {
+    top: var(--s3);
+    left: var(--s3);
+}
+
+.specimen-tag--br {
+    bottom: var(--s3);
+    right: var(--s3);
+    color: var(--sun);
+    border-color: var(--sun-line);
+}
+
+.hero-art-img {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    height: 82%;
     object-fit: contain;
-    filter: drop-shadow(0 0 40px rgba(0,0,0,0.9));
-    mask-image: radial-gradient(circle at 55% 50%, black 60%, transparent 95%);
-    -webkit-mask-image: radial-gradient(circle at 55% 50%, black 60%, transparent 95%);
-    opacity: 0.95;
+    filter: drop-shadow(0 0 36px rgba(0, 0, 0, 0.92));
+    mask-image: radial-gradient(circle at 52% 48%, black 58%, transparent 94%);
+    -webkit-mask-image: radial-gradient(circle at 52% 48%, black 58%, transparent 94%);
+    opacity: 0.96;
     animation: heroSlideIn 1.1s var(--ease-out) 0.3s both;
+    transition: transform 220ms var(--ease-enter);
+}
+
+.is-paused {
+    animation-play-state: paused !important;
 }
 
 /* ==========================================================================
@@ -908,14 +1039,22 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--snap) var(--ease-quad);
+    min-height: 44px;
+    touch-action: manipulation;
+    transition:
+        border-color var(--snap) var(--ease-enter),
+        color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter),
+        transform var(--snap) var(--ease-enter);
 }
 
-.contact-alt-btn:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
-    background: var(--paper-hover);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .contact-alt-btn:hover {
+        border-color: var(--line-strong);
+        color: var(--ink);
+        background: var(--paper-hover);
+        transform: translateY(-1px);
+    }
 }
 
 .contact-alt-btn svg {
@@ -971,7 +1110,11 @@
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     background: var(--paper-card);
-    transition: all var(--snap) var(--ease-quad);
+    min-height: 36px;
+    transition:
+        color var(--snap) var(--ease-enter),
+        border-color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter);
 }
 
 .contact-direct-phone:hover {
@@ -1014,7 +1157,11 @@
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     background: var(--paper-card);
-    transition: all var(--snap) var(--ease-quad);
+    min-height: 36px;
+    transition:
+        color var(--snap) var(--ease-enter),
+        border-color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter);
 }
 
 .contact-direct-wa:hover {
@@ -1170,13 +1317,16 @@
 /* ==========================================================================
    10. Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
     .hdr-nav {
         display: none;
     }
     .burger {
         display: block;
     }
+}
+
+@media (max-width: 960px) {
 
     .hero-in {
         grid-template-columns: 1fr;
@@ -1213,7 +1363,27 @@
 @media (max-width: 600px) {
     .hero {
         min-height: auto;
-        padding-top: calc(64px + var(--s4));
+        padding-top: calc(var(--header-h) + var(--s4));
+        padding-bottom: var(--s6);
+    }
+    .hero-specs-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-art-wrap {
+        max-width: 300px;
+    }
+    .hero-cta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s2);
+    }
+    .hero-cta > .btn:first-child {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+    .hero-cta > .btn {
+        width: 100%;
+        padding-inline: var(--s3);
     }
     .ftr-cols {
         flex-direction: column;
@@ -1226,10 +1396,21 @@
     }
 }
 
+@media (max-width: 520px) {
+    .hdr-actions .rail-pill {
+        display: none;
+    }
+    .hdr-badge {
+        padding: 0.2rem 0.5rem;
+        font-size: 0.625rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero-live,
-    .hero-halo {
-        animation: none;
+    .hero-halo,
+    .specimen-reticle {
+        animation: none !important;
     }
     html {
         scroll-behavior: auto;

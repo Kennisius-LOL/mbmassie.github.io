@@ -79,13 +79,19 @@
     background: var(--paper-raised);
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
-    transition: all var(--move) var(--ease-out);
+    touch-action: manipulation;
+    transition:
+        border-color var(--move) var(--ease-enter),
+        color var(--move) var(--ease-enter),
+        background-color var(--move) var(--ease-enter);
 }
 
-.rail-pill:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
-    background: var(--paper-card);
+@media (hover: hover) and (pointer: fine) {
+    .rail-pill:hover {
+        border-color: var(--line-strong);
+        color: var(--ink);
+        background: var(--paper-card);
+    }
 }
 
 /* ==========================================================================
@@ -111,28 +117,32 @@
     user-select: none;
     position: relative;
     overflow: hidden;
+    touch-action: manipulation;
     transition:
-        background-color var(--snap) var(--ease-quad),
-        color            var(--snap) var(--ease-quad),
-        border-color     var(--snap) var(--ease-quad),
-        transform        var(--snap) var(--ease-quad),
-        box-shadow       var(--snap) var(--ease-quad),
-        opacity          var(--snap) var(--ease-quad);
+        background-color 140ms var(--ease-enter),
+        color            140ms var(--ease-enter),
+        border-color     140ms var(--ease-enter),
+        transform        120ms var(--ease-enter),
+        box-shadow       140ms var(--ease-enter),
+        opacity          140ms var(--ease-enter);
 }
 
-/* Button Hover State */
-.btn:hover:not(:disabled):not(.is-loading) {
-    border-color: var(--line-strong);
-    background: var(--tint5);
-    color: var(--bone-hover);
-    transform: translateY(-2px);
+/* Button Hover State (Fine-Pointer Only) */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled):not(.is-loading) {
+        border-color: var(--line-strong);
+        background: var(--tint5);
+        color: var(--bone-hover);
+        transform: translateY(-2px);
+    }
 }
 
 /* Button Active State */
 .btn:active:not(:disabled):not(.is-loading) {
-    transform: translateY(0);
+    transform: scale(0.985);
     background: var(--tint10);
     border-color: var(--ink-muted);
+    transition-duration: 0ms;
 }
 
 /* Button Focus-Visible State (Accessibility) */
@@ -189,18 +199,21 @@
     font-weight: 600;
 }
 
-.btn-solid:hover:not(:disabled):not(.is-loading) {
-    background: var(--bone-hover);
-    border-color: var(--bone-hover);
-    color: var(--ink-on-bone);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(205, 196, 186, 0.2);
+@media (hover: hover) and (pointer: fine) {
+    .btn-solid:hover:not(:disabled):not(.is-loading) {
+        background: var(--bone-hover);
+        border-color: var(--bone-hover);
+        color: var(--ink-on-bone);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(205, 196, 186, 0.2);
+    }
 }
 
 .btn-solid:active:not(:disabled):not(.is-loading) {
     background: var(--bone-active);
     border-color: var(--bone-active);
-    transform: translateY(0);
+    transform: scale(0.985);
+    transition-duration: 0ms;
 }
 
 .btn-solid:focus-visible {
@@ -220,10 +233,12 @@
     color: var(--ink);
 }
 
-.btn-outline:hover:not(:disabled):not(.is-loading) {
-    background: var(--tint10);
-    border-color: var(--bone);
-    color: var(--bone);
+@media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover:not(:disabled):not(.is-loading) {
+        background: var(--tint10);
+        border-color: var(--bone);
+        color: var(--bone);
+    }
 }
 
 /* ==========================================================================
@@ -241,15 +256,27 @@
         box-shadow       var(--move) var(--ease-out);
 }
 
-.card:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-card);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        border-color: var(--line-strong);
+        background-color: var(--paper-card);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
 }
 
 .blueprint-card {
     position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .blueprint-card:hover {
+        background-image: radial-gradient(
+            320px circle at var(--mx, 50%) var(--my, 50%),
+            color-mix(in srgb, var(--ink) 6%, transparent),
+            transparent 65%
+        );
+    }
 }
 
 .blueprint-card::before {
@@ -262,7 +289,7 @@
     color: var(--line-strong);
     pointer-events: none;
     line-height: 1;
-    transition: color var(--move) var(--ease-out);
+    transition: color var(--move) var(--ease-enter);
 }
 
 .blueprint-card::after {
@@ -275,12 +302,14 @@
     color: var(--line-strong);
     pointer-events: none;
     line-height: 1;
-    transition: color var(--move) var(--ease-out);
+    transition: color var(--move) var(--ease-enter);
 }
 
-.blueprint-card:hover::before,
-.blueprint-card:hover::after {
-    color: var(--ink-faint);
+@media (hover: hover) and (pointer: fine) {
+    .blueprint-card:hover::before,
+    .blueprint-card:hover::after {
+        color: var(--sun);
+    }
 }
 
 /* ==========================================================================
@@ -354,6 +383,11 @@
     margin-block: var(--s4);
 }
 
+.hero-vitals-strip {
+    margin-top: var(--s6);
+    margin-bottom: 0;
+}
+
 .vital {
     flex: 1;
     display: flex;
@@ -374,6 +408,10 @@
     color: var(--ink);
     line-height: 1.1;
     letter-spacing: -0.02em;
+}
+
+.vital--accent .vital__n {
+    color: var(--sun);
 }
 
 .vital__l {
@@ -413,25 +451,32 @@
     border-radius: var(--radius);
     padding: 0.5rem 0.875rem;
     margin-top: var(--s4);
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
     font-family: var(--f-mono);
     font-size: 0.75rem;
     color: var(--ink-dim);
     cursor: pointer;
+    touch-action: manipulation;
     transition:
-        border-color var(--snap) var(--ease-quad),
-        background-color var(--snap) var(--ease-quad),
-        transform var(--snap) var(--ease-quad);
+        border-color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter),
+        transform var(--snap) var(--ease-enter);
     user-select: none;
 }
 
-.cli-box:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-card);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .cli-box:hover {
+        border-color: var(--line-strong);
+        background: var(--paper-card);
+        transform: translateY(-1px);
+    }
 }
 
 .cli-box:active {
-    transform: translateY(0);
+    transform: scale(0.985);
+    transition-duration: 0ms;
 }
 
 .cli-box:focus-visible {
@@ -442,10 +487,15 @@
 .cli-prompt {
     color: var(--sun);
     font-weight: 700;
+    flex-shrink: 0;
 }
 
 .cli-cmd {
     color: var(--ink);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .cli-badge {
@@ -456,14 +506,20 @@
     padding: 0.15rem 0.45rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    margin-left: var(--s2);
-    transition: all var(--snap) var(--ease-quad);
+    margin-left: auto;
+    flex-shrink: 0;
+    transition:
+        color var(--snap) var(--ease-enter),
+        border-color var(--snap) var(--ease-enter),
+        background-color var(--snap) var(--ease-enter);
 }
 
-.cli-box:hover .cli-badge {
-    color: var(--ink);
-    border-color: var(--ink-faint);
-    background: var(--tint5);
+@media (hover: hover) and (pointer: fine) {
+    .cli-box:hover .cli-badge {
+        color: var(--ink);
+        border-color: var(--ink-faint);
+        background: var(--tint5);
+    }
 }
 
 /* ==========================================================================
@@ -476,26 +532,48 @@
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
     gap: var(--s2);
     z-index: 90;
     pointer-events: auto;
+}
+
+.hud-readout {
+    font-family: var(--f-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    margin-bottom: var(--s1);
+    user-select: none;
+    pointer-events: none;
 }
 
 .hud-tick {
     width: 10px;
     height: 2px;
     background: var(--line-strong);
-    transition: all var(--move) var(--ease-out);
+    transform-origin: right;
+    transition:
+        transform var(--move) var(--ease-enter),
+        background-color var(--move) var(--ease-enter),
+        box-shadow var(--move) var(--ease-enter);
     border-radius: 1px;
     display: block;
     cursor: pointer;
 }
 
-.hud-tick:hover,
 .hud-tick.active {
-    width: 20px;
-    background: var(--bone);
-    box-shadow: 0 0 8px rgba(205, 196, 186, 0.5);
+    transform: scaleX(2);
+    background: var(--sun);
+    box-shadow: 0 0 8px var(--sun-glow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hud-tick:hover {
+        transform: scaleX(2);
+        background: var(--bone);
+        box-shadow: 0 0 8px rgba(205, 196, 186, 0.5);
+    }
 }
 
 @media (max-width: 900px) {
@@ -642,4 +720,15 @@
 
 .ftr-compliance-highlight {
     color: var(--ink-dim);
+}
+
+@media (max-width: 768px) {
+    .btn,
+    .rail-pill {
+        min-height: 44px;
+    }
+    .field-input,
+    .field-textarea {
+        font-size: 1rem;
+    }
 }

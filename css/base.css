@@ -20,8 +20,8 @@ body {
     background: var(--paper);
     color: var(--ink-dim);
     font-family: var(--f-sans);
-    font-size: 0.875rem; /* UI/UX ProMax: 14px body base */
-    line-height: 1.55;  /* UI/UX ProMax: 1.5–1.6 */
+    font-size: 0.9375rem; /* 15px body base for desktop & mobile legibility */
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -112,6 +112,20 @@ h1, h2, h3, h4 {
     letter-spacing: -0.025em;
 }
 
+h1 em, h2 em, .section-h em, .contact-stmt em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bone-hover);
+}
+
+.vital__n,
+.exp-date,
+.protocol-num,
+.estimator-val,
+.hud-readout {
+    font-variant-numeric: tabular-nums;
+}
+
 .tag {
     font-family: var(--f-mono);
     font-size: 0.6875rem;
@@ -132,6 +146,10 @@ h1, h2, h3, h4 {
     border-top: 1px solid var(--line);
     padding-block: var(--section-y);
     position: relative;
+}
+
+section[id] {
+    scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
 /* UI/UX ProMax: Headings 28-36px */
@@ -170,6 +188,16 @@ h1, h2, h3, h4 {
     border-bottom: 1px solid var(--line);
     height: 0;
     width: 100%;
+}
+
+.js-ready .sheet-head .sheet-head__rule {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-expo) 0.12s;
+}
+
+.js-ready .sheet-head.is-revealed .sheet-head__rule {
+    transform: scaleX(1);
 }
 
 .sheet-head__kanji {
@@ -233,7 +261,6 @@ h1, h2, h3, h4 {
     transform: translateY(20px);
     transition: opacity 0.75s var(--ease-fluid),
                 transform 0.75s var(--ease-fluid);
-    will-change: opacity, transform;
 }
 
 .js-ready .reveal.is-revealed {
@@ -243,15 +270,27 @@ h1, h2, h3, h4 {
 
 /* Accessibility & Reduced Motion Safeguard */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+    html {
+        scroll-behavior: auto;
     }
-    .js-ready .reveal {
+    .hero-dossier > *,
+    .hero-art-img,
+    .hero-watermark {
+        animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+    .hero-halo,
+    .specimen-reticle,
+    .hero-live,
+    .coord-dot {
+        animation-play-state: paused !important;
+    }
+    .js-ready .reveal,
+    .js-ready .sheet-head .sheet-head__rule {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: opacity 150ms ease !important;
     }
 }
 
