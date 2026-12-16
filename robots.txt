@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mackenziebirlymassie-lang.github.io/mbmassie.github.io/sitemap.xml
+Sitemap: https://kennisius-lol.github.io/mbmassie.github.io/sitemap.xml

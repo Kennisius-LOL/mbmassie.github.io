@@ -3,6 +3,6 @@
 Contact: mailto:kenziemassie13@gmail.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, id
-Canonical: https://mackenziebirlymassie-lang.github.io/mbmassie.github.io/.well-known/security.txt
-Policy: https://mackenziebirlymassie-lang.github.io/mbmassie.github.io/terms.html#security
-Acknowledgments: https://mackenziebirlymassie-lang.github.io/mbmassie.github.io/
+Canonical: https://kennisius-lol.github.io/mbmassie.github.io/.well-known/security.txt
+Policy: https://kennisius-lol.github.io/mbmassie.github.io/terms.html#security
+Acknowledgments: https://kennisius-lol.github.io/mbmassie.github.io/

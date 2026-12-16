@@ -126,7 +126,7 @@ function collectCommands() {
         label: 'Open GitHub Repositories',
         hint: '↗',
         keywords: 'github code source repositories',
-        run: () => window.open('https://github.com/mackenziebirlymassie-lang', '_blank', 'noopener,noreferrer')
+        run: () => window.open('https://github.com/Kennisius-LOL', '_blank', 'noopener,noreferrer')
     });
 
     return commands;

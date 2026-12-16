@@ -7,11 +7,11 @@ import { isSfxEnabled, playSwitch, playTick, setSfxEnabled } from './sfx.js';
 import { isXrayActive, toggleXray } from './xray.js';
 
 const REPOS = {
-    ext: 'https://github.com/mackenziebirlymassie-lang/EXT',
+    ext: 'https://github.com/Kennisius-LOL/EXT',
     cadence: 'https://github.com/Kennisius-LOL/cadence',
-    'bill-grid': 'https://github.com/mackenziebirlymassie-lang/bill-grid',
-    steamforge: 'https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP',
-    github: 'https://github.com/mackenziebirlymassie-lang'
+    'bill-grid': 'https://github.com/Kennisius-LOL/bill-grid',
+    steamforge: 'https://github.com/Kennisius-LOL/streamforge-CLI',
+    github: 'https://github.com/Kennisius-LOL'
 };
 
 const CAT_DOCS = {

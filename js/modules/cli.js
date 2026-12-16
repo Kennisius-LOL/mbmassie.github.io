@@ -24,7 +24,7 @@ export function initCliBox() {
     };
 
     const copyCommand = async () => {
-        const cmd = cliBox.getAttribute('data-command') || 'git clone https://github.com/mackenziebirlymassie-lang/steamforge-cli-WIP.git';
+        const cmd = cliBox.getAttribute('data-command') || 'git clone https://github.com/Kennisius-LOL/streamforge-CLI.git';
 
         try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
