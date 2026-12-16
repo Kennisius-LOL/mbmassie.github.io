@@ -121,6 +121,36 @@ export function initBuildSandbox() {
         }
     };
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const activeStreams = new WeakMap();
+
+    const streamOutput = (el, text) => {
+        const prevTimer = activeStreams.get(el);
+        if (prevTimer) window.cancelAnimationFrame(prevTimer);
+
+        if (prefersReduced) {
+            el.textContent = text;
+            return;
+        }
+
+        const lines = text.split('\n');
+        const totalFrames = Math.max(8, lines.length * 3);
+        let frame = 0;
+
+        const step = () => {
+            frame += 1;
+            const visibleCount = Math.min(lines.length, Math.ceil((frame / totalFrames) * lines.length));
+            if (frame < totalFrames) {
+                el.textContent = `${lines.slice(0, visibleCount).join('\n')} ▌`;
+                activeStreams.set(el, window.requestAnimationFrame(step));
+            } else {
+                el.textContent = text;
+                activeStreams.delete(el);
+            }
+        };
+        activeStreams.set(el, window.requestAnimationFrame(step));
+    };
+
     const cmdButtons = Array.from(root.querySelectorAll('[data-sandbox-group][data-sandbox-cmd]'));
     cmdButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -129,7 +159,7 @@ export function initBuildSandbox() {
             const bucket = outputs[group];
             if (!bucket || !bucket.el || !bucket.cmds[cmd]) return;
 
-            bucket.el.textContent = bucket.cmds[cmd];
+            streamOutput(bucket.el, bucket.cmds[cmd]);
             cmdButtons
                 .filter((b) => b.getAttribute('data-sandbox-group') === group)
                 .forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));

@@ -7,7 +7,9 @@ export function initKeyNav() {
     if (!sections.length) return;
 
     window.addEventListener('keydown', (e) => {
-        // Disallow when typing in form inputs or modals
+        // Disallow when typing in form inputs, modifier shortcuts, or open dialogs
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (document.querySelector('dialog[open]')) return;
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
 

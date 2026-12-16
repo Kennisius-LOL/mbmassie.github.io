@@ -6,10 +6,10 @@
  */
 :root {
     /* Color Palette - Absolute Dark & Warm Muted Titanium Bone */
-    --paper:               #000000;
-    --paper-raised:        #0a0a0a;
-    --paper-card:          #11100f;
-    --paper-hover:         #161514;
+    --paper:               #050505;
+    --paper-raised:        rgba(12, 11, 11, 0.84);
+    --paper-card:          rgba(19, 18, 17, 0.90);
+    --paper-hover:         rgba(24, 23, 22, 0.94);
     
     /* Ink Hierarchy - Strict WCAG AAA Contrast against #000 */
     --ink:                 #cdc4ba; /* Warm Titanium Bone (exact favicon ink) */

@@ -22,7 +22,25 @@ export function initMotion() {
 
     if (!finePointer) return;
 
-    // 2. Blueprint Card radial spotlight (fine pointer only)
+    // 2. Ambient viewport cursor aurora (fine pointer + full motion, rAF-throttled)
+    if (!prefersReduced) {
+        let bgRaf = 0;
+        let bgX = 0;
+        let bgY = 0;
+        window.addEventListener('pointermove', (e) => {
+            bgX = e.clientX;
+            bgY = e.clientY;
+            if (!bgRaf) {
+                bgRaf = window.requestAnimationFrame(() => {
+                    bgRaf = 0;
+                    document.body.style.setProperty('--bg-x', `${bgX.toFixed(0)}px`);
+                    document.body.style.setProperty('--bg-y', `${bgY.toFixed(0)}px`);
+                });
+            }
+        }, { passive: true });
+    }
+
+    // 3. Blueprint Card radial spotlight (fine pointer only)
     const cards = document.querySelectorAll('.blueprint-card');
     cards.forEach((card) => {
         card.addEventListener('pointermove', (e) => {
@@ -36,7 +54,7 @@ export function initMotion() {
     if (prefersReduced) return;
     const hero = document.getElementById('home');
     const specimenImg = document.querySelector('.hero-art-img');
-    if (!hero || !specimenImg) return;
+    if (!hero || !specimenImg || specimenImg.closest('.specimen-frame--3d')) return;
 
     let rafId = 0;
     let targetX = 0;
