@@ -95,10 +95,10 @@
 }
 
 .hdr-link {
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-dim);
     padding: 0.35rem 0;
@@ -142,9 +142,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     color: var(--ink-dim);
     border: 1px solid var(--line-soft);
     padding: 0.25rem 0.625rem;
@@ -249,10 +250,10 @@
     min-height: 44px;
     padding: 0.625rem 0;
     border-bottom: 1px solid var(--line-soft);
-    font-family: var(--f-mono);
+    font-family: var(--f-sans);
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-dim);
     touch-action: manipulation;
@@ -391,9 +392,10 @@
     gap: var(--s2);
     margin-top: var(--s1);
     color: var(--ink-faint);
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    font-family: var(--f-sans);
+    font-weight: 500;
     text-transform: uppercase;
 }
 
@@ -526,10 +528,11 @@
     border-radius: var(--radius);
     background: transparent;
     color: var(--ink-muted);
-    font-family: var(--f-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.12em;
-    padding: 0.24rem 0.45rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.22rem 0.48rem;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -568,11 +571,11 @@
 .specimen-tag {
     position: absolute;
     font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    letter-spacing: normal;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
-    padding: 0.25rem 0.55rem;
+    padding: 0.22rem 0.5rem;
     background: color-mix(in srgb, var(--paper) 90%, transparent);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -675,7 +678,7 @@
 .about-aside-v {
     color: var(--ink);
     font-family: var(--f-mono);
-    font-weight: 500;
+    font-weight: 400;
 }
 
 /* ==========================================================================
@@ -707,7 +710,7 @@
     color: var(--ink);
     font-family: var(--f-mono);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .exp-date {
@@ -760,11 +763,11 @@
     color: var(--ink);
     font-family: var(--f-mono);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: var(--s3);
     padding-bottom: var(--s2);
     border-bottom: 1px solid var(--line);
-    letter-spacing: 0.05em;
+    letter-spacing: normal;
 }
 
 .skills-list {
@@ -990,9 +993,9 @@
 
 .archetype-facet strong {
     color: var(--ink);
-    font-weight: 600;
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
+    font-weight: 700;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     display: inline-block;
     margin-right: 0.35rem;
@@ -1064,7 +1067,7 @@
     color: var(--ink);
     font-family: var(--f-mono);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .form-msg {
@@ -1076,7 +1079,7 @@
     color: var(--ink-on-bone);
     border-radius: var(--radius);
     padding: var(--s2) var(--s3);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .form-msg.show {
@@ -1124,10 +1127,10 @@
 }
 
 .contact-alt-label {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     color: var(--ink-faint);
     text-transform: uppercase;
 }
@@ -1218,7 +1221,7 @@
 .contact-direct-phone {
     font-family: var(--f-mono);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     display: inline-flex;
@@ -1360,10 +1363,10 @@
 
 .ftr-col-h {
     color: var(--ink-faint);
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     margin-bottom: var(--s3);
 }
@@ -1497,18 +1500,18 @@
     .specimen-frame--3d .specimen-tag--tl {
         top: var(--s2);
         left: var(--s2);
-        font-size: 0.56rem;
-        letter-spacing: 0.08em;
-        padding: 0.2rem 0.4rem;
+        font-size: 0.7rem;
+        letter-spacing: normal;
+        padding: 0.18rem 0.38rem;
     }
     .specimen-frame--3d .specimen-modes {
         top: var(--s2);
         right: var(--s2);
     }
     .specimen-frame--3d .specimen-mode-btn {
-        font-size: 0.54rem;
-        letter-spacing: 0.08em;
-        padding: 0.2rem 0.35rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.04em;
+        padding: 0.18rem 0.34rem;
     }
     .hero-cta {
         display: grid;
@@ -1545,8 +1548,8 @@
     }
     .hdr-badge {
         padding: 0.2rem 0.45rem;
-        font-size: 0.5625rem;
-        letter-spacing: 0.06em;
+        font-size: 0.6875rem;
+        letter-spacing: 0.04em;
     }
 }
 

@@ -15,7 +15,7 @@
     --ink:                 #cdc4ba; /* Warm Titanium Bone (exact favicon ink) */
     --ink-dim:             #b0a9a0;
     --ink-muted:           #958f87;
-    --ink-faint:           #807a73;
+    --ink-faint:           #857f78;
     
     /* Boundary Lines - Dynamic Alpha Blending */
     --line:                color-mix(in srgb, var(--ink) 24%, transparent);
@@ -44,7 +44,7 @@
     --f-display:           'Fraunces', ui-serif, Georgia, serif;
     --f-sans:              'Space Grotesk', system-ui, -apple-system, sans-serif;
     --f-mono:              'Space Mono', ui-monospace, monospace;
-    --f-jp:                'Noto Sans JP', sans-serif;
+    --f-jp:                'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 
     /* Metrics & Geometry */
     --radius:              2px;

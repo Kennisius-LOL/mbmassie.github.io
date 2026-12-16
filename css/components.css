@@ -105,12 +105,12 @@
     color: var(--ink);
     cursor: pointer;
     display: inline-flex;
-    font-family: var(--f-mono);
+    font-family: var(--f-sans);
     font-size: 0.75rem;
     font-weight: 500;
     gap: var(--s2);
     justify-content: center;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     padding: 0.625rem 1.25rem;
     text-transform: uppercase;
     background: transparent;
@@ -432,10 +432,10 @@
 }
 
 .vital__l {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
 }
@@ -516,11 +516,13 @@
 }
 
 .cli-badge {
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
-    padding: 0.15rem 0.45rem;
+    padding: 0.15rem 0.5rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     margin-left: auto;
@@ -722,7 +724,7 @@
     border-radius: var(--radius);
     color: var(--ink-dim);
     background: var(--paper-raised);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .ftr-compliance-badge {
@@ -758,9 +760,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     color: var(--ink-dim);
     background: var(--paper-raised);
     border: 1px solid var(--line-soft);
@@ -792,9 +795,9 @@
 
 .cmdk-trigger kbd {
     font-family: var(--f-mono);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     color: var(--sun);
-    letter-spacing: 0.04em;
+    letter-spacing: normal;
 }
 
 .cmdk-dialog {
@@ -922,9 +925,10 @@
 }
 
 .cmdk-item__group {
-    font-family: var(--f-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sun);
     flex-shrink: 0;
@@ -960,9 +964,9 @@
     padding: var(--s2) var(--s4);
     border-top: 1px solid var(--line-soft);
     background: var(--paper-raised);
-    font-family: var(--f-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.12em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     color: var(--ink-faint);
     text-transform: uppercase;
 }
@@ -1005,9 +1009,10 @@
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sun);
     background: var(--sun-soft);
@@ -1082,9 +1087,10 @@
 }
 
 .shell-title {
-    font-family: var(--f-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     color: var(--ink-dim);
     white-space: nowrap;
     overflow: hidden;
@@ -1094,14 +1100,15 @@
 .shell-chip,
 .shell-close {
     appearance: none;
-    font-family: var(--f-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     color: var(--ink-muted);
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 0.2rem 0.45rem;
+    padding: 0.2rem 0.5rem;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
@@ -1216,8 +1223,8 @@ html.xray-mode .btn {
     border-radius: 6px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.82);
     font-family: var(--f-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    letter-spacing: normal;
     color: var(--ink-dim);
     font-variant-numeric: tabular-nums;
 }
@@ -1241,13 +1248,14 @@ html.xray-mode .btn {
 .xray-hud__close {
     appearance: none;
     margin-left: auto;
-    font-family: var(--f-mono);
-    font-size: 0.6rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--ink-muted);
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 0.15rem 0.4rem;
+    padding: 0.15rem 0.45rem;
     cursor: pointer;
 }
 

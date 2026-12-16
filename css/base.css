@@ -30,12 +30,12 @@ body {
     background: var(--paper);
     color: var(--ink-dim);
     font-family: var(--f-sans);
-    font-size: 0.9375rem; /* 15px body base for desktop & mobile legibility */
+    font-size: 1rem; /* 16px body floor for desktop & mobile legibility */
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    letter-spacing: -0.01em;
+    letter-spacing: normal;
     position: relative;
 }
 
@@ -107,7 +107,7 @@ a {
     background: var(--bone);
     color: var(--ink-on-bone);
     padding: var(--s2) var(--s4);
-    font-family: var(--f-mono);
+    font-family: var(--f-sans);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -182,10 +182,10 @@ h1 em, h2 em, .section-h em, .contact-stmt em {
 }
 
 .tag {
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-faint);
 }
@@ -232,10 +232,10 @@ section[id] {
 
 .sheet-head__n {
     color: var(--ink);
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 

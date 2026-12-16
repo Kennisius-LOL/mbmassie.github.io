@@ -47,9 +47,10 @@
 }
 
 .solution-code {
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     color: var(--ink-faint);
     text-transform: uppercase;
 }
@@ -150,9 +151,10 @@
 }
 
 .protocol-badge {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     color: var(--ink-faint);
     text-transform: uppercase;
     margin-top: auto;
@@ -207,9 +209,9 @@
     position: absolute;
     top: -10px;
     right: var(--s5);
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     padding: 0.2rem 0.6rem;
     background: var(--sun);
     color: #ffffff;
@@ -219,9 +221,10 @@
 }
 
 .tier-code {
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     color: var(--ink-faint);
     text-transform: uppercase;
     margin-bottom: var(--s2);
@@ -419,9 +422,10 @@
 }
 
 .standard-label {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     color: var(--sun);
     text-transform: uppercase;
 }
@@ -499,20 +503,22 @@
 }
 
 .estimator-k {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.16em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     color: var(--ink-faint);
     text-transform: uppercase;
 }
 
 .estimator-tier {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--sun);
-    padding: 0.15rem 0.45rem;
+    padding: 0.15rem 0.5rem;
     border: 1px solid var(--sun-line);
     border-radius: var(--radius);
     background: var(--sun-soft);
@@ -537,9 +543,10 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--ink-dim);
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     text-align: left;
     display: flex;
     align-items: center;
@@ -579,7 +586,8 @@
 
 .estimator-pill-delta {
     color: var(--ink-faint);
-    font-size: 0.625rem;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
     flex-shrink: 0;
 }
 
@@ -594,20 +602,21 @@
     gap: var(--s3);
     padding-top: var(--s2);
     border-top: 1px solid var(--line-soft);
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
 }
 
 .estimator-label {
     color: var(--ink-muted);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .estimator-val {
     color: var(--bone);
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-family: var(--f-mono);
+    font-weight: 700;
+    letter-spacing: normal;
 }
 
 /* ==========================================================================
@@ -644,9 +653,10 @@
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--radius);
-    font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
     cursor: pointer;
@@ -676,9 +686,9 @@
 }
 
 .sandbox-meta {
-    font-family: var(--f-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--f-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     color: var(--ink-faint);
     text-transform: uppercase;
 }
@@ -700,8 +710,8 @@
 
 .sandbox-title {
     font-family: var(--f-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    letter-spacing: normal;
     color: var(--ink-dim);
 }
 
@@ -718,7 +728,7 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     font-family: var(--f-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: var(--ink-dim);
     cursor: pointer;
     touch-action: manipulation;
@@ -777,10 +787,10 @@
         flex: 1 1 auto;
         text-align: center;
         padding: 0.45rem 0.65rem;
-        font-size: 0.625rem;
+        font-size: 0.75rem;
     }
     .sandbox-pre {
         padding: var(--s4);
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
     }
 }
