@@ -980,3 +980,362 @@
         display: none;
     }
 }
+
+/* ==========================================================================
+   Hero CLI Shell Trigger & Interactive Mini-Shell Drawer
+   ========================================================================== */
+.cli-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--s2);
+    margin-top: var(--s4);
+    max-width: 100%;
+    min-width: 0;
+}
+
+.cli-row .cli-box {
+    margin-top: 0;
+    flex: 1 1 180px;
+}
+
+.cli-shell-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-family: var(--f-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sun);
+    background: var(--sun-soft);
+    border: 1px solid var(--sun-line);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.85rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color var(--snap) var(--ease-enter),
+        color var(--snap) var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cli-shell-btn:hover {
+        background: var(--sun);
+        color: var(--ink-on-bone);
+    }
+}
+
+.cli-shell-btn:focus-visible {
+    outline: 2px solid var(--bone);
+    outline-offset: 2px;
+}
+
+.shell-drawer {
+    position: fixed;
+    left: 50%;
+    bottom: var(--s4);
+    transform: translateX(-50%);
+    width: min(720px, calc(100vw - 24px));
+    z-index: 220;
+    background: rgba(10, 10, 10, 0.96);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 24px 64px rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.shell-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s2) var(--s4);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-raised);
+}
+
+.shell-head__left,
+.shell-head__right {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-width: 0;
+}
+
+.shell-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 8px var(--sun-glow);
+    flex-shrink: 0;
+}
+
+.shell-title {
+    font-family: var(--f-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.shell-chip,
+.shell-close {
+    appearance: none;
+    font-family: var(--f-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.2rem 0.45rem;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.shell-chip[aria-pressed="true"] {
+    color: var(--sun);
+    border-color: var(--sun-line);
+    background: var(--sun-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .shell-chip:hover,
+    .shell-close:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
+    }
+}
+
+.shell-out {
+    padding: var(--s3) var(--s4);
+    max-height: min(32vh, 240px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.shell-line {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.shell-line--cmd {
+    color: var(--sun);
+    margin-top: var(--s2);
+}
+
+.shell-line--cmd:first-child {
+    margin-top: 0;
+}
+
+.shell-form {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s2) var(--s4);
+    border-top: 1px solid var(--line-soft);
+    background: var(--paper);
+}
+
+.shell-prompt {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--sun);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.shell-input {
+    width: 100%;
+    min-height: 36px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: 0.8125rem;
+    outline: none;
+}
+
+.shell-input::placeholder {
+    color: var(--ink-faint);
+}
+
+/* ==========================================================================
+   X-Ray Blueprint CAD Inspector Overlay & Telemetry HUD
+   ========================================================================== */
+html.xray-mode body::before {
+    background:
+        linear-gradient(to right, rgba(206, 94, 50, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(206, 94, 50, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(205, 196, 186, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(205, 196, 186, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+html.xray-mode section,
+html.xray-mode .card,
+html.xray-mode .blueprint-card,
+html.xray-mode .specimen-frame,
+html.xray-mode .vital,
+html.xray-mode .btn {
+    outline: 1px dashed rgba(206, 94, 50, 0.42);
+    outline-offset: -1px;
+}
+
+.xray-hud {
+    position: fixed;
+    left: var(--s4);
+    bottom: var(--s4);
+    z-index: 210;
+    max-width: calc(100vw - 32px);
+    padding: var(--s2) var(--s3);
+    background: rgba(8, 8, 8, 0.94);
+    border: 1px solid var(--sun-line);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.82);
+    font-family: var(--f-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.xray-hud__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s2);
+}
+
+.xray-hud__badge {
+    color: var(--sun);
+    font-weight: 700;
+}
+
+.xray-hud__fps {
+    color: var(--ink);
+}
+
+.xray-hud__close {
+    appearance: none;
+    margin-left: auto;
+    font-family: var(--f-mono);
+    font-size: 0.6rem;
+    color: var(--ink-muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.15rem 0.4rem;
+    cursor: pointer;
+}
+
+.xray-hud__target {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Scroll-Linked Floating 3D ASCII Kanji PIP Monitor (Desktop >= 960px)
+   ========================================================================== */
+.kanji-pip {
+    position: fixed;
+    right: 26px;
+    bottom: 24px;
+    z-index: 160;
+    width: 78px;
+    height: 78px;
+    padding: 4px;
+    background: rgba(10, 10, 10, 0.90);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        border-color var(--snap) var(--ease-enter),
+        transform var(--snap) var(--ease-enter);
+}
+
+.kanji-pip[hidden] {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kanji-pip:hover {
+        border-color: var(--sun-line);
+        transform: translateY(-2px);
+    }
+}
+
+.kanji-pip:focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: 2px;
+}
+
+.kanji-pip__canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.kanji-pip__tag {
+    position: absolute;
+    bottom: 3px;
+    right: 4px;
+    font-family: var(--f-jp);
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--sun);
+    line-height: 1;
+    pointer-events: none;
+}
+
+@media (max-width: 959px) {
+    .kanji-pip {
+        display: none !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .shell-drawer {
+        bottom: var(--s2);
+    }
+    .shell-title {
+        display: none;
+    }
+    .shell-input {
+        font-size: 1rem;
+    }
+}

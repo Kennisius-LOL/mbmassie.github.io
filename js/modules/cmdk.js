@@ -1,7 +1,9 @@
 /**
  * COMMAND PALETTE (Native <dialog>, Zero Dependencies)
- * Keyboard-first navigation, 3D 創 mode control, CLI copy, and page switching
+ * Keyboard-first navigation, 3D 創 mode control, shell, X-Ray CAD, and SFX
  */
+import { isSfxEnabled, playTick, toggleSfx } from './sfx.js';
+import { isXrayActive, toggleXray } from './xray.js';
 
 export function filterCommands(commands, query) {
     const q = (query || '').trim().toLowerCase();
@@ -54,6 +56,43 @@ function collectCommands() {
                 document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
             }
         });
+    });
+
+    // System Lab & Instrument Controls
+    commands.push({
+        id: 'open-shell',
+        group: 'CLI',
+        label: 'Open Interactive Mini-Shell',
+        hint: '`',
+        keywords: 'shell terminal console cli prompt run commands',
+        run: () => window.dispatchEvent(new CustomEvent('shell:open'))
+    });
+
+    commands.push({
+        id: 'run-bench',
+        group: 'BENCH',
+        label: 'Run Live 100k-Op 3D Micro-Benchmark',
+        hint: '$ bench',
+        keywords: 'benchmark speed fps performance latency 3d test',
+        run: () => window.dispatchEvent(new CustomEvent('shell:open', { detail: { cmd: 'bench' } }))
+    });
+
+    commands.push({
+        id: 'toggle-xray',
+        group: 'CAD',
+        label: `${isXrayActive() ? 'Disable' : 'Enable'} X-Ray Blueprint Inspector`,
+        hint: 'X',
+        keywords: 'xray blueprint cad grid inspector dom nodes wireframe',
+        run: () => toggleXray()
+    });
+
+    commands.push({
+        id: 'toggle-sfx',
+        group: 'AUDIO',
+        label: `Turn Hardware Micro-Synth ${isSfxEnabled() ? 'OFF' : 'ON'}`,
+        hint: isSfxEnabled() ? 'ON' : 'OFF',
+        keywords: 'sfx audio sound synth click hardware mute',
+        run: () => toggleSfx()
     });
 
     // Copy CLI clone command
@@ -188,6 +227,7 @@ export function initCommandPalette() {
 
     const execute = (idx) => {
         const cmd = filtered[idx];
+        playTick(960);
         input.blur();
         // Defer close past the current Enter keypress cycle so restored focus on trigger cannot reopen the dialog
         window.setTimeout(() => {
@@ -197,6 +237,7 @@ export function initCommandPalette() {
     };
 
     const open = () => {
+        playTick(780);
         allCommands = collectCommands();
         input.value = '';
         filtered = allCommands;

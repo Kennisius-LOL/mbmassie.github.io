@@ -9,6 +9,7 @@ import {
     shadeLuminance
 } from '../js/modules/specimen3d.js';
 import { filterCommands } from '../js/modules/cmdk.js';
+import { execShellCommand, runMicroBenchmark } from '../js/modules/shell.js';
 
 // Rotation preserves vector length
 const p = rotatePoint(1, 0.5, -0.25, 0.7, 1.3);
@@ -67,4 +68,23 @@ assert.deepEqual(filterCommands(sampleCmds, 'mesh wireframe').map((c) => c.id), 
 assert.deepEqual(filterCommands(sampleCmds, 'cli git').map((c) => c.id), ['3']);
 assert.equal(filterCommands(sampleCmds, 'nonexistent').length, 0);
 
-console.log('specimen3d + cmdk self-check passed');
+// Mini-shell command interpreter & live micro-benchmark
+assert.ok(execShellCommand('help').lines.some((l) => l.includes('bench')));
+assert.ok(execShellCommand('ls').lines.some((l) => l.includes('steamforge/')));
+assert.ok(execShellCommand('cat ext').lines[0].includes('EXT'));
+assert.ok(execShellCommand('cat nope').lines[0].includes('unknown target'));
+let setModeVal = '';
+assert.ok(execShellCommand('mode dither', { setMode: (m) => { setModeVal = m; } }).lines[0].includes('DITHER'));
+assert.equal(setModeVal, 'dither');
+let setKanjiVal = '';
+execShellCommand('kanji 解', { setKanji: (k) => { setKanjiVal = k; } });
+assert.equal(setKanjiVal, '解');
+assert.equal(execShellCommand('clear').clear, true);
+assert.equal(execShellCommand('exit').close, true);
+assert.ok(execShellCommand('boguscmd').lines[0].includes('command not found'));
+
+const bench = runMicroBenchmark(1000);
+assert.equal(bench.iterations, 1000);
+assert.ok(bench.ms > 0 && bench.opsPerSec > 0);
+
+console.log('specimen3d + cmdk + shell self-check passed');

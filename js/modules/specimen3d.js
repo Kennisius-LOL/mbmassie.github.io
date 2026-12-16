@@ -1,8 +1,9 @@
 /**
  * REAL-TIME 3D & ANIMATED ASCII LOGO SPECIMEN ENGINE
- * Extrudes the brand 創 glyph into a 3D beveled volume + orbital astrolabe ring
+ * Extrudes the brand 創 glyph (and scroll-linked section kanji) into a 3D beveled volume
  * Modes: ASCII (lit character z-buffer), DITHER (Bayer 4x4), MESH (3D wireframe)
  */
+import { playDragDetent, playTick } from './sfx.js';
 
 export const ASCII_RAMP = ' .,:;i1tfLCG08@#';
 const BRAILLE_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
@@ -188,16 +189,40 @@ export function initSpecimen3D() {
     if (!frames.length) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let geo = sampleLogoGlyph();
-    const refreshers = [];
+    const glyphCache = new Map();
+    const getGeo = (glyph = LOGO_GLYPH) => {
+        if (!glyphCache.has(glyph)) glyphCache.set(glyph, sampleLogoGlyph(glyph));
+        return glyphCache.get(glyph);
+    };
 
-    // Rebuild once Noto Sans JP finishes loading so the exact brand glyph geometry is used
+    let activeKanji = LOGO_GLYPH;
+    let geo = getGeo(activeKanji);
+    const refreshers = [];
+    const onMorphCallbacks = [];
+
+    // Rebuild cached glyphs once Noto Sans JP finishes loading
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
-            geo = sampleLogoGlyph();
+            glyphCache.clear();
+            geo = getGeo(activeKanji);
             refreshers.forEach((fn) => fn());
         });
     }
+
+    const setKanji = (nextKanji) => {
+        if (!nextKanji || nextKanji === activeKanji) return;
+        activeKanji = nextKanji;
+        geo = getGeo(activeKanji);
+        onMorphCallbacks.forEach((fn) => fn(activeKanji));
+    };
+
+    window.addEventListener('specimen:kanji', (e) => {
+        const k = e.detail?.kanji;
+        if (k) {
+            playTick(740);
+            setKanji(k);
+        }
+    });
 
     frames.forEach((frame) => {
         const canvas = document.createElement('canvas');
@@ -234,6 +259,7 @@ export function initSpecimen3D() {
             btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
             btn.addEventListener('click', () => {
                 mode = m;
+                playTick(m === 'ascii' ? 880 : m === 'dither' ? 760 : 980);
                 buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
                 render(performance.now());
             });
@@ -449,7 +475,7 @@ export function initSpecimen3D() {
                 hudFrame = (hudFrame + 1) % BRAILLE_FRAMES.length;
                 const spin = prefersReduced ? '◆' : BRAILLE_FRAMES[hudFrame];
                 const msText = `${dt.toFixed(1)}ms`;
-                if (tlTag) tlTag.textContent = `${spin} 創 // ${msText.toUpperCase()}`;
+                if (tlTag) tlTag.textContent = `${spin} ${activeKanji} // ${msText.toUpperCase()}`;
                 const simVital = document.querySelector('[data-vital="sim-ms"]');
                 if (simVital) {
                     simVital.textContent = msText;
@@ -459,6 +485,11 @@ export function initSpecimen3D() {
         };
 
         refreshers.push(() => render(performance.now()));
+        onMorphCallbacks.push(() => {
+            vy = 0.085;
+            render(performance.now());
+            startLoop();
+        });
 
         const tick = (now) => {
             rafId = 0;
@@ -497,6 +528,7 @@ export function initSpecimen3D() {
             rx += dy * 0.012;
             vy = dx * 0.006;
             vx = dy * 0.006;
+            playDragDetent(Math.hypot(dx, dy));
             if (prefersReduced) render(performance.now());
         });
 
@@ -535,4 +567,133 @@ export function initSpecimen3D() {
         render(performance.now());
         startLoop();
     });
+
+    // Scroll-linked floating 3D ASCII Kanji PIP (only runs when hero scrolls offscreen on desktop)
+    const sections = Array.from(document.querySelectorAll('section[id]')).map((sec) => ({
+        el: sec,
+        kanji: sec.querySelector('.sheet-head__kanji')?.textContent.trim() || LOGO_GLYPH,
+        label: sec.getAttribute('aria-label') || sec.id
+    }));
+    if (sections.length < 2 || !('IntersectionObserver' in window)) return;
+
+    const pip = document.createElement('button');
+    pip.type = 'button';
+    pip.className = 'kanji-pip';
+    pip.hidden = true;
+    pip.setAttribute('aria-label', 'Active section 3D kanji monitor — click to open command palette');
+    pip.innerHTML = `<canvas class="kanji-pip__canvas" width="128" height="128" aria-hidden="true"></canvas><span class="kanji-pip__tag">創</span>`;
+    document.body.appendChild(pip);
+
+    const pipCanvas = pip.querySelector('.kanji-pip__canvas');
+    const pipTag = pip.querySelector('.kanji-pip__tag');
+    const pipCtx = pipCanvas.getContext('2d');
+    if (!pipCtx) return;
+
+    const pCols = 22, pRows = 14;
+    const pZ = new Float32Array(pCols * pRows);
+    const pCh = new Array(pCols * pRows);
+    const pAcc = new Uint8Array(pCols * pRows);
+    let pipKanji = LOGO_GLYPH;
+    let pipGeo = getGeo(pipKanji);
+    let pipVisible = false;
+    let pipRaf = 0;
+    let pipRy = -0.3;
+    let pipVy = 0.014;
+
+    const renderPip = () => {
+        const w = 128, h = 128;
+        pipCtx.clearRect(0, 0, w, h);
+        pZ.fill(-1);
+        pCh.fill('');
+        pAcc.fill(0);
+
+        for (let i = 0; i < pipGeo.surface.length; i += 2) {
+            const pt = pipGeo.surface[i];
+            const r = rotatePoint(pt.x, pt.y, pt.z, 0.14, pipRy);
+            const proj = projectPoint(r.x, r.y, r.z, pCols, pRows * 1.62, 3.0, 3.35);
+            if (!proj) continue;
+            const cx = Math.floor(proj.sx);
+            const cy = Math.floor(proj.sy / 1.62);
+            if (cx < 0 || cx >= pCols || cy < 0 || cy >= pRows) continue;
+            const idx = cy * pCols + cx;
+            if (proj.invZ > pZ[idx]) {
+                const n = rotatePoint(pt.nx, pt.ny, pt.nz, 0.14, pipRy);
+                const sh = shadeLuminance(n.x, n.y, n.z);
+                pZ[idx] = proj.invZ;
+                pCh[idx] = sampleAsciiGlyph(sh.lum);
+                pAcc[idx] = (pt.side || sh.accent) ? 1 : 0;
+            }
+        }
+
+        const pad = 8;
+        const cw = (w - pad * 2) / pCols;
+        const chH = (h - pad * 2) / pRows;
+        pipCtx.font = `700 ${Math.round(chH * 0.96)}px "Space Mono", ui-monospace, monospace`;
+        pipCtx.textAlign = 'center';
+        pipCtx.textBaseline = 'middle';
+        for (let y = 0; y < pRows; y++) {
+            const py = pad + (y + 0.5) * chH;
+            for (let x = 0; x < pCols; x++) {
+                const idx = y * pCols + x;
+                const ch = pCh[idx];
+                if (!ch || ch === ' ') continue;
+                pipCtx.fillStyle = pAcc[idx] ? '#ce5e32' : '#cdc4ba';
+                pipCtx.fillText(ch, pad + (x + 0.5) * cw, py);
+            }
+        }
+    };
+
+    const pipTick = () => {
+        pipRaf = 0;
+        if (!pipVisible || prefersReduced) return;
+        pipRy += pipVy;
+        pipVy = pipVy * 0.94 + 0.014 * 0.06;
+        renderPip();
+        pipRaf = window.requestAnimationFrame(pipTick);
+    };
+
+    const syncPipLoop = () => {
+        if (pipVisible) {
+            renderPip();
+            if (!prefersReduced && !pipRaf) pipRaf = window.requestAnimationFrame(pipTick);
+        } else if (pipRaf) {
+            window.cancelAnimationFrame(pipRaf);
+            pipRaf = 0;
+        }
+    };
+
+    refreshers.push(() => {
+        pipGeo = getGeo(pipKanji);
+        if (pipVisible) renderPip();
+    });
+
+    pip.addEventListener('click', () => {
+        playTick(840);
+        document.querySelector('.cmdk-trigger')?.click();
+    });
+
+    // Show PIP only when hero specimen has scrolled offscreen
+    const heroFrame = frames[0];
+    const heroObs = new IntersectionObserver((entries) => {
+        const heroShown = entries[0].isIntersecting;
+        pipVisible = !heroShown && window.innerWidth >= 960;
+        pip.hidden = !pipVisible;
+        syncPipLoop();
+    }, { threshold: 0.05 });
+    heroObs.observe(heroFrame);
+
+    // Morph PIP kanji as sections enter viewport
+    const secObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const match = sections.find((s) => s.el === entry.target);
+            if (!match || match.kanji === pipKanji) return;
+            pipKanji = match.kanji;
+            pipGeo = getGeo(pipKanji);
+            pipTag.textContent = pipKanji;
+            pipVy = 0.095;
+            if (pipVisible) renderPip();
+        });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+    sections.forEach((s) => secObs.observe(s.el));
 }

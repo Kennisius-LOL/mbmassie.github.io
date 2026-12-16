@@ -3,8 +3,8 @@
  * Mackenzie Birly Massie Architectural Portfolio
  */
 
-@import url('tokens.css');
-@import url('base.css');
-@import url('components.css');
-@import url('sections.css');
-@import url('landing.css');
+@import url('tokens.css?v=20261216c');
+@import url('base.css?v=20261216c');
+@import url('components.css?v=20261216c');
+@import url('sections.css?v=20261216c');
+@import url('landing.css?v=20261216c');

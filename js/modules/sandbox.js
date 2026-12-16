@@ -2,6 +2,8 @@
  * INTERACTIVE BUILD PROOF SANDBOX (INDEX & DOSSIER)
  * Accessible ARIA tablist + deterministic simulation outputs for EXT, Cadence & Bill-Grid
  */
+import { playTick } from './sfx.js';
+
 export function initBuildSandbox() {
     const root = document.getElementById('build-sandbox');
     if (!root) return;
@@ -160,6 +162,7 @@ export function initBuildSandbox() {
             if (!bucket || !bucket.el || !bucket.cmds[cmd]) return;
 
             streamOutput(bucket.el, bucket.cmds[cmd]);
+            playTick(840);
             cmdButtons
                 .filter((b) => b.getAttribute('data-sandbox-group') === group)
                 .forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
