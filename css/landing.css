@@ -33,10 +33,12 @@
         transform var(--move) var(--ease-fluid);
 }
 
-.solution-card:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-card);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .solution-card:hover {
+        border-color: var(--line-strong);
+        background: var(--paper-card);
+        transform: translateY(-2px);
+    }
 }
 
 .solution-head {
@@ -114,9 +116,11 @@
         background-color var(--move) var(--ease-fluid);
 }
 
-.protocol-card:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-card);
+@media (hover: hover) and (pointer: fine) {
+    .protocol-card:hover {
+        border-color: var(--line-strong);
+        background: var(--paper-card);
+    }
 }
 
 .protocol-num {
@@ -190,19 +194,21 @@
         transform var(--move) var(--ease-fluid);
 }
 
-.engagement-card:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-card);
-    transform: translateY(-2px);
-}
-
 .engagement-card.featured {
     border-color: color-mix(in srgb, var(--sun) 50%, var(--line));
     background: color-mix(in srgb, var(--paper-card) 94%, var(--sun));
 }
 
-.engagement-card.featured:hover {
-    border-color: var(--sun);
+@media (hover: hover) and (pointer: fine) {
+    .engagement-card:hover {
+        border-color: var(--line-strong);
+        background: var(--paper-card);
+        transform: translateY(-2px);
+    }
+
+    .engagement-card.featured:hover {
+        border-color: var(--sun);
+    }
 }
 
 .tier-badge {
@@ -310,8 +316,10 @@
         background-color var(--move) var(--ease-fluid);
 }
 
-.faq-item:hover {
-    border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+    .faq-item:hover {
+        border-color: var(--line-strong);
+    }
 }
 
 .faq-item.is-open {
@@ -554,6 +562,7 @@
     gap: var(--s2);
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition:
         border-color var(--snap) var(--ease-enter),
         background-color var(--snap) var(--ease-enter),
@@ -771,6 +780,7 @@
     font-size: 0.75rem;
     line-height: 1.65;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     max-width: 100%;
     white-space: pre;
 }

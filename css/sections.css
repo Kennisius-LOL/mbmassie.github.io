@@ -74,10 +74,12 @@
         transform var(--snap) var(--ease-quad);
 }
 
-.logo:hover .logo-mark {
-    border-color: var(--bone);
-    color: var(--bone-hover);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .logo:hover .logo-mark {
+        border-color: var(--bone);
+        color: var(--bone-hover);
+        transform: translateY(-1px);
+    }
 }
 
 .logo-word {
@@ -119,12 +121,14 @@
     transition: transform var(--move) var(--ease-out);
 }
 
-.hdr-link:hover {
-    color: var(--ink);
-}
+@media (hover: hover) and (pointer: fine) {
+    .hdr-link:hover {
+        color: var(--ink);
+    }
 
-.hdr-link:hover::after {
-    transform: scaleX(1);
+    .hdr-link:hover::after {
+        transform: scaleX(1);
+    }
 }
 
 .hdr-link:focus-visible {
@@ -156,9 +160,11 @@
     transition: border-color var(--snap) var(--ease-quad);
 }
 
-.hdr-badge:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .hdr-badge:hover {
+        border-color: var(--line-strong);
+        color: var(--ink);
+    }
 }
 
 .burger {
@@ -260,9 +266,14 @@
     transition: color var(--snap) var(--ease-enter);
 }
 
-.sheet-link:hover,
 .sheet-link:focus-visible {
     color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sheet-link:hover {
+        color: var(--ink);
+    }
 }
 
 /* ==========================================================================
@@ -519,7 +530,7 @@
     padding: 2px;
     background: color-mix(in srgb, var(--paper) 92%, transparent);
     border: 1px solid var(--line);
-    border-radius: calc(var(--radius) + 2px);
+    border-radius: calc(var(--radius) + 3px);
 }
 
 .specimen-mode-btn {
@@ -566,6 +577,10 @@
     height: 100%;
     pointer-events: none;
     animation: haloRotate 110s linear infinite;
+}
+
+.specimen-reticle__tick {
+    color: var(--sun);
 }
 
 .specimen-tag {
@@ -783,9 +798,11 @@
     transition: color var(--snap) var(--ease-quad), transform var(--snap) var(--ease-quad);
 }
 
-.skill-item:hover {
-    color: var(--ink);
-    transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+    .skill-item:hover {
+        color: var(--ink);
+        transform: translateX(3px);
+    }
 }
 
 /* ==========================================================================
@@ -926,9 +943,11 @@
         border-color var(--snap) var(--ease-quad);
 }
 
-.project-link:hover {
-    color: var(--ink);
-    border-color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .project-link:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+    }
 }
 
 /* ==========================================================================
@@ -1044,8 +1063,10 @@
     transition: color var(--snap) var(--ease-quad);
 }
 
-.contact-social-link:hover {
-    color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .contact-social-link:hover {
+        color: var(--ink);
+    }
 }
 
 .form {
@@ -1149,7 +1170,7 @@
 
 .contact-alt-btn {
     width: 100%;
-    padding: 0.625rem 0.85rem;
+    padding: 0.625rem 0.85rem 0.625rem 0.725rem;
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
     gap: 0.5rem;
@@ -1162,6 +1183,7 @@
     justify-content: center;
     min-height: 44px;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition:
         border-color var(--snap) var(--ease-enter),
         color var(--snap) var(--ease-enter),
@@ -1178,8 +1200,19 @@
     }
 }
 
-.contact-alt-btn svg {
+.contact-alt-btn svg,
+.contact-direct-phone svg,
+.contact-direct-wa svg {
     flex-shrink: 0;
+}
+
+.contact-alt-btn svg *,
+.contact-direct-phone svg *,
+.contact-direct-wa svg * {
+    vector-effect: non-scaling-stroke;
+}
+
+.contact-alt-btn svg {
     width: 14px;
     height: 14px;
 }
@@ -1227,7 +1260,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.25rem 0.55rem;
+    padding: 0.25rem 0.55rem 0.25rem 0.425rem;
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     background: var(--paper-card);
@@ -1238,11 +1271,13 @@
         background-color var(--snap) var(--ease-enter);
 }
 
-.contact-direct-phone:hover {
-    color: var(--bone-hover);
-    border-color: var(--line-strong);
-    background: var(--paper-hover);
-    text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+    .contact-direct-phone:hover {
+        color: var(--bone-hover);
+        border-color: var(--line-strong);
+        background: var(--paper-hover);
+        text-decoration: none;
+    }
 }
 
 .contact-direct-phone svg {
@@ -1274,7 +1309,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.25rem 0.55rem;
+    padding: 0.25rem 0.55rem 0.25rem 0.425rem;
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     background: var(--paper-card);
@@ -1285,20 +1320,22 @@
         background-color var(--snap) var(--ease-enter);
 }
 
-.contact-direct-wa:hover {
-    color: var(--ink);
-    border-color: var(--line-strong);
-    background: var(--paper-hover);
-}
-
 .contact-direct-wa svg {
     flex-shrink: 0;
     color: var(--ink-dim);
     transition: color var(--snap) var(--ease-quad);
 }
 
-.contact-direct-wa:hover svg {
-    color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .contact-direct-wa:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
+        background: var(--paper-hover);
+    }
+
+    .contact-direct-wa:hover svg {
+        color: var(--ink);
+    }
 }
 
 @media (max-width: 520px) {
@@ -1383,8 +1420,10 @@
     transition: color var(--snap) var(--ease-quad);
 }
 
-.ftr-link:hover {
-    color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .ftr-link:hover {
+        color: var(--ink);
+    }
 }
 
 /* Massive Outline Typography Watermark */
@@ -1431,8 +1470,10 @@
     transition: color var(--snap) var(--ease-quad);
 }
 
-.ftr-legal-link:hover {
-    color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .ftr-legal-link:hover {
+        color: var(--ink);
+    }
 }
 
 /* ==========================================================================

@@ -118,6 +118,7 @@
     position: relative;
     overflow: hidden;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition:
         background-color 140ms var(--ease-enter),
         color            140ms var(--ease-enter),
@@ -476,6 +477,7 @@
     color: var(--ink-dim);
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition:
         border-color var(--snap) var(--ease-enter),
         background-color var(--snap) var(--ease-enter),
@@ -640,10 +642,12 @@
     resize: vertical;
 }
 
-.field-input:hover,
-.field-textarea:hover {
-    border-color: var(--line-strong);
-    background: var(--paper-card);
+@media (hover: hover) and (pointer: fine) {
+    .field-input:hover,
+    .field-textarea:hover {
+        border-color: var(--line-strong);
+        background: var(--paper-card);
+    }
 }
 
 .field-input:focus,
@@ -703,8 +707,10 @@
     transition: border-color var(--snap) var(--ease-quad);
 }
 
-.consent-text a:hover {
-    border-color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+    .consent-text a:hover {
+        border-color: var(--ink);
+    }
 }
 
 /* Keyboard Guide & Legal Badges */
